@@ -1,0 +1,1377 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ayu Fitriyani Anwar — Environmental Engineering Portfolio</title>
+
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        forest: {
+                            DEFAULT: '#2C463E',
+                            dark: '#1C2E28',
+                            light: '#3E6055',
+                        },
+                        sage: {
+                            50: '#F4F7F1',
+                            100: '#E7EFE0',
+                            200: '#CFE0BF',
+                            300: '#B0CC96',
+                            500: '#648A42',
+                        },
+                        cream: '#FAFBF8',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts: Plus Jakarta Sans + Playfair Display -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- AOS Animation -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #FAFBF8;
+            color: #1F2925;
+        }
+        /* Pola titik halus khas pemetaan lingkungan */
+        .topo-bg {
+            background-image: radial-gradient(rgba(44, 70, 62, 0.09) 1px, transparent 1px);
+            background-size: 28px 28px;
+        }
+        /* Accordion Experience */
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s ease, opacity 0.3s ease;
+            opacity: 0;
+        }
+        .accordion-item.active .accordion-content {
+            max-height: 360px;
+            opacity: 1;
+        }
+        .accordion-item.active {
+            background-color: #E7EFE0;
+            border-color: #B0CC96;
+        }
+        .accordion-item.active .acc-icon {
+            transform: rotate(45deg);
+            background-color: #2C463E;
+            color: #FFFFFF;
+        }
+    </style>
+</head>
+<body class="antialiased overflow-x-hidden">
+
+    <!-- ================= NAVBAR (FULL-WIDTH EDITORIAL BAR) ================= -->
+    <header class="sticky top-0 z-50 bg-cream/90 backdrop-blur-md border-b border-forest/10">
+        <div class="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
+            <!-- Brand Kiri -->
+            <a href="#home" class="flex items-center gap-3 group">
+                <div class="w-9 h-9 rounded-xl bg-forest text-sage-100 flex items-center justify-center font-serif italic text-lg group-hover:bg-forest-dark transition">
+                    A
+                </div>
+                <div class="leading-tight">
+                    <p class="font-bold text-sm text-gray-900 tracking-tight">Ayu Fitriyani Anwar</p>
+                    <p class="text-[11px] text-sage-500 font-medium">Environmental Engineering</p>
+                </div>
+            </a>
+
+            <!-- Menu Tengah -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-medium">
+                <a href="#home" class="nav-link text-forest font-semibold transition">Home</a>
+                <a href="#about" class="nav-link text-gray-500 hover:text-forest transition">About</a>
+                <a href="#projects" class="nav-link text-gray-500 hover:text-forest transition">Projects</a>
+                <a href="#portfolio" class="nav-link text-gray-500 hover:text-forest transition">Portfolio</a>
+                <a href="#experience" class="nav-link text-gray-500 hover:text-forest transition">Experience</a>
+                <a href="#certificates" class="nav-link text-gray-500 hover:text-forest transition">Certificates</a>
+            </nav>
+
+            <!-- Aksi Kanan -->
+            <div class="flex items-center gap-3">
+                <a href="#contact" class="hidden sm:inline-flex items-center gap-2 bg-forest hover:bg-forest-dark text-white text-xs font-semibold px-5 py-2.5 rounded-xl transition">
+                    Let's Talk <i class="fas fa-arrow-right text-[10px]"></i>
+                </a>
+                <button id="mobileMenuBtn" class="md:hidden w-10 h-10 rounded-xl border border-forest/15 text-forest flex items-center justify-center" aria-label="Menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-t border-gray-100 px-6 py-4 flex-col gap-2 text-sm font-medium shadow-lg">
+            <a href="#home" onclick="toggleMobileMenu()" class="py-2 text-gray-700 hover:text-forest">Home</a>
+            <a href="#about" onclick="toggleMobileMenu()" class="py-2 text-gray-700 hover:text-forest">About</a>
+            <a href="#projects" onclick="toggleMobileMenu()" class="py-2 text-gray-700 hover:text-forest">Projects</a>
+            <a href="#portfolio" onclick="toggleMobileMenu()" class="py-2 text-gray-700 hover:text-forest">Portfolio</a>
+            <a href="#experience" onclick="toggleMobileMenu()" class="py-2 text-gray-700 hover:text-forest">Experience</a>
+            <a href="#certificates" onclick="toggleMobileMenu()" class="py-2 text-gray-700 hover:text-forest">Certificates</a>
+            <a href="#contact" onclick="toggleMobileMenu()" class="mt-2 bg-forest text-white text-center py-2.5 rounded-xl">Let's Talk</a>
+        </div>
+    </header>
+
+    <!-- ================= HERO SECTION (ARCH PHOTO LEFT + EDITORIAL TEXT RIGHT) ================= -->
+    <section id="home" class="relative topo-bg py-16 lg:py-24 overflow-hidden">
+        <!-- Aksen glow lembut -->
+        <div class="absolute -top-24 -left-24 w-96 h-96 bg-sage-200/40 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-6xl mx-auto px-6 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+
+                <!-- KOLOM KIRI: Bingkai Foto Arch + Stamp Card -->
+                <div class="lg:col-span-5 relative flex justify-center lg:justify-start" data-aos="fade-right">
+                    <div class="relative w-full max-w-[380px]">
+                        <!-- Garis bingkai offset -->
+                        <div class="absolute -top-3.5 -left-3.5 right-3.5 bottom-3.5 rounded-t-[13rem] rounded-b-3xl border-2 border-forest/20 pointer-events-none"></div>
+
+                        <!-- Bingkai Utama Foto (Arch) -->
+                        <div class="relative w-full h-[460px] sm:h-[500px] rounded-t-[13rem] rounded-b-3xl overflow-hidden bg-forest shadow-2xl shadow-forest/15">
+                            <!-- Foto -->
+                            <img src="assets/foto/foto-ayu.jpeg" alt="Ayu Fitriyani Anwar"
+                                 onerror="this.classList.add('hidden')"
+                                 class="relative z-10 w-full h-full object-cover object-top">
+                        </div>
+
+                        <!-- Kartu Stamp Kredensial -->
+                        <div class="absolute -bottom-5 -right-2 sm:-right-6 z-20 bg-white border border-sage-200 rounded-2xl p-4 shadow-xl flex items-center gap-3.5 max-w-[260px]">
+                            <div class="w-11 h-11 rounded-xl bg-sage-100 text-forest flex items-center justify-center shrink-0">
+                                <i class="fas fa-award text-lg"></i>
+                            </div>
+                            <div class="leading-tight">
+                                <p class="text-[11px] font-bold uppercase tracking-wider text-sage-500">Cumlaude • 3.65/4.00</p>
+                                <p class="text-xs font-bold text-gray-900 mt-0.5">Universitas Diponegoro</p>
+                                <p class="text-[11px] text-gray-500 mt-0.5">Bachelor of Environmental Engineering</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- KOLOM KANAN: Editorial Typography & Focus Grid -->
+                <div class="lg:col-span-7 text-left pt-4 lg:pt-0" data-aos="fade-left" data-aos-delay="100">
+                    <!-- Index Line -->
+                    <div class="flex items-center gap-4 mb-5">
+                        <span class="bg-forest text-white text-[11px] font-semibold uppercase tracking-[0.18em] px-4 py-1.5 rounded-full">
+                            Portfolio
+                        </span>
+                        <div class="h-px bg-forest/25 flex-1 max-w-[140px]"></div>
+                        <span class="text-xs font-medium text-gray-500">Pekalongan, Indonesia</span>
+                    </div>
+
+                    <!-- Nama dengan Kombinasi Sans + Serif Italic -->
+                    <h1 class="text-4xl sm:text-5xl lg:text-[3.5rem] font-bold text-gray-900 leading-[1.1] tracking-tight mb-4">
+                        Ayu Fitriyani <span class="font-serif italic font-semibold text-forest">Anwar</span>
+                    </h1>
+
+                    <!-- Role Subtitle -->
+                    <p class="text-sm sm:text-base font-semibold text-sage-500 mb-5 flex flex-wrap items-center gap-x-2.5 gap-y-1">
+                        <span>Environmental Compliance</span>
+                        <span class="text-gray-300">•</span>
+                        <span>Permitting &amp; AMDAL</span>
+                        <span class="text-gray-300">•</span>
+                        <span>OHS (SMK3 / HIRARC)</span>
+                    </p>
+
+                    <p class="text-gray-600 text-sm sm:text-base leading-relaxed max-w-xl mb-7">
+                        Environmental Engineering graduate focused on regulatory compliance, environmental monitoring, waste management, and workplace safety systems to support sustainable operations in the energy and industrial sectors.
+                    </p>
+
+                    <!-- Kotak Ringkasan 2 Kolom -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-8 max-w-xl">
+                        <div class="bg-white/90 border border-forest/10 rounded-2xl p-4">
+                            <p class="text-[11px] font-bold uppercase tracking-wider text-sage-500 mb-1">
+                                <i class="fas fa-water mr-1"></i> Drainage Engineering
+                            </p>
+                            <p class="text-sm font-bold text-gray-900">-81% Flood &amp; -74% Runoff</p>
+                            <p class="text-xs text-gray-500 mt-0.5">SUDS redesign in Surakarta (QGIS &amp; AutoCAD)</p>
+                        </div>
+                        <div class="bg-white/90 border border-forest/10 rounded-2xl p-4">
+                            <p class="text-[11px] font-bold uppercase tracking-wider text-sage-500 mb-1">
+                                <i class="fas fa-seedling mr-1"></i> Research &amp; Digital Edge
+                            </p>
+                            <p class="text-sm font-bold text-gray-900">Official HaKI &amp; 112h AI Web</p>
+                            <p class="text-xs text-gray-500 mt-0.5">BSF waste bioconversion (R) &amp; 3 web apps</p>
+                        </div>
+                    </div>
+
+                    <!-- CTA & Social Bar -->
+                    <div class="flex flex-wrap items-center gap-4">
+                        <a href="#projects" class="bg-forest hover:bg-forest-dark text-white px-6 py-3.5 rounded-xl text-sm font-semibold transition shadow-md shadow-forest/15 inline-flex items-center gap-2">
+                            Explore Case Studies <i class="fas fa-arrow-down text-xs"></i>
+                        </a>
+                        <a href="assets/AYU FITRIYANI ANWAR-CV abah.pdf" target="_blank" class="bg-white border border-forest/20 hover:border-forest text-forest px-6 py-3.5 rounded-xl text-sm font-semibold transition inline-flex items-center gap-2">
+                            <i class="fas fa-download text-xs"></i> Download CV
+                        </a>
+
+                        <div class="flex items-center gap-2.5 sm:ml-2 pl-0 sm:pl-4 sm:border-l border-gray-200">
+                            <a href="https://www.linkedin.com/in/ayufitriyanianwar" target="_blank" title="LinkedIn" class="w-10 h-10 rounded-xl bg-white border border-gray-200 hover:border-forest hover:text-forest text-gray-600 flex items-center justify-center transition">
+                                <i class="fab fa-linkedin-in text-sm"></i>
+                            </a>
+                            <a href="mailto:ayuaanwar0@gmail.com" title="Email" class="w-10 h-10 rounded-xl bg-white border border-gray-200 hover:border-forest hover:text-forest text-gray-600 flex items-center justify-center transition">
+                                <i class="far fa-envelope text-sm"></i>
+                            </a>
+                            <a href="https://wa.me/6285713693484" target="_blank" title="WhatsApp" class="w-10 h-10 rounded-xl bg-white border border-gray-200 hover:border-forest hover:text-forest text-gray-600 flex items-center justify-center transition">
+                                <i class="fab fa-whatsapp text-sm"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= 4 CORE PILLARS (STATIC GRID) ================= -->
+    <section class="bg-forest text-white py-9 border-y border-forest-light/40">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-0 lg:divide-x divide-white/15 text-left">
+                <div class="lg:pr-6">
+                    <p class="text-[11px] font-bold text-sage-300 tracking-widest mb-1">01 / COMPLIANCE</p>
+                    <p class="text-sm font-semibold text-white">AMDAL &amp; Permitting</p>
+                    <p class="text-xs text-sage-100/70 mt-0.5">Regulatory reporting &amp; monitoring</p>
+                </div>
+                <div class="lg:px-6">
+                    <p class="text-[11px] font-bold text-sage-300 tracking-widest mb-1">02 / SAFETY</p>
+                    <p class="text-sm font-semibold text-white">Industrial OHS (SMK3)</p>
+                    <p class="text-xs text-sage-100/70 mt-0.5">HIRARC &amp; field safety audits</p>
+                </div>
+                <div class="lg:px-6">
+                    <p class="text-[11px] font-bold text-sage-300 tracking-widest mb-1">03 / ENGINEERING</p>
+                    <p class="text-sm font-semibold text-white">Drainage &amp; GIS Modeling</p>
+                    <p class="text-xs text-sage-100/70 mt-0.5">QGIS, AutoCAD, SWMM &amp; SUDS</p>
+                </div>
+                <div class="lg:pl-6">
+                    <p class="text-[11px] font-bold text-sage-300 tracking-widest mb-1">04 / INNOVATION</p>
+                    <p class="text-sm font-semibold text-white">Waste Research &amp; Tech</p>
+                    <p class="text-xs text-sage-100/70 mt-0.5">BSF bioconversion, R &amp; AI Web</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= ABOUT SECTION (TEXT LEFT + PHOTO RIGHT — ZIG-ZAG RHYTHM) ================= -->
+    <section id="about" class="py-24 max-w-6xl mx-auto px-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-14 items-center">
+
+            <!-- Teks Kiri -->
+            <div class="lg:col-span-7 text-left order-2 lg:order-1" data-aos="fade-right">
+                <span class="text-xs font-bold uppercase tracking-[0.18em] text-sage-500">About Me</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mt-2 mb-5 leading-snug">
+                    Supporting Regulatory Compliance &amp; <span class="font-serif italic font-semibold text-forest">Sustainable</span> Industry.
+                </h2>
+
+                <div class="border-l-2 border-forest pl-5 space-y-4 text-gray-600 text-sm sm:text-base leading-relaxed mb-8">
+                    <p>
+                        I am an <strong>Environmental Engineering graduate from Universitas Diponegoro</strong> with a strong focus on environmental compliance, permitting, monitoring, and Occupational Health &amp; Safety (OHS) Management Systems.
+                    </p>
+                    <p>
+                        Alongside core environmental engineering tools like <strong>QGIS, AutoCAD, SWMM, and R</strong>, I completed a 112-hour AI-integrated web programming bootcamp—giving me a practical edge in building structured, data-driven documentation and reporting workflows.
+                    </p>
+                </div>
+
+                <!-- Skills Grouped -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div>
+                        <p class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-3">Environmental &amp; HSE</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="bg-white border border-gray-200 text-gray-700 text-xs font-medium px-3 py-1.5 rounded-lg">AMDAL</span>
+                            <span class="bg-white border border-gray-200 text-gray-700 text-xs font-medium px-3 py-1.5 rounded-lg">Permitting</span>
+                            <span class="bg-white border border-gray-200 text-gray-700 text-xs font-medium px-3 py-1.5 rounded-lg">SMK3 / OHS</span>
+                            <span class="bg-white border border-gray-200 text-gray-700 text-xs font-medium px-3 py-1.5 rounded-lg">HIRARC</span>
+                            <span class="bg-white border border-gray-200 text-gray-700 text-xs font-medium px-3 py-1.5 rounded-lg">Air Emission</span>
+                            <span class="bg-white border border-gray-200 text-gray-700 text-xs font-medium px-3 py-1.5 rounded-lg">Waste Mgmt</span>
+                        </div>
+                    </div>
+                    <div>
+                        <p class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-3">Engineering &amp; Digital Tools</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="bg-sage-100 text-forest text-xs font-semibold px-3 py-1.5 rounded-lg">QGIS</span>
+                            <span class="bg-sage-100 text-forest text-xs font-semibold px-3 py-1.5 rounded-lg">AutoCAD</span>
+                            <span class="bg-sage-100 text-forest text-xs font-semibold px-3 py-1.5 rounded-lg">SWMM</span>
+                            <span class="bg-sage-100 text-forest text-xs font-semibold px-3 py-1.5 rounded-lg">R Studio</span>
+                            <span class="bg-sage-100 text-forest text-xs font-semibold px-3 py-1.5 rounded-lg">Figma</span>
+                            <span class="bg-sage-100 text-forest text-xs font-semibold px-3 py-1.5 rounded-lg">Web Dev + AI</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Foto Kanan (Bentuk Asimetris Organik) -->
+            <div class="lg:col-span-5 order-1 lg:order-2" data-aos="fade-left">
+                <div class="relative rounded-3xl rounded-tr-[5rem] overflow-hidden h-[420px] bg-sage-200 shadow-xl">
+                    <div class="absolute inset-0 flex flex-col items-center justify-center text-center p-6 text-forest/70 z-0">
+                        <i class="far fa-user-circle text-5xl mb-3 opacity-50"></i>
+                        <p class="text-sm font-semibold text-forest">Foto Kedua Ayu</p>
+                        <p class="text-xs mt-1">Simpan di <code class="bg-white/70 px-2 py-0.5 rounded">assets/foto/foto-lap.jpg</code></p>
+                    </div>
+                    <img src="assets/foto/foto-lap.jpg" alt="About Ayu Fitriyani Anwar"
+                         onerror="this.classList.add('hidden')"
+                         class="relative z-10 w-full h-full object-cover object-top hover:scale-105 transition duration-700">
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ================= PROJECTS SECTION ================= -->
+    <section id="projects" class="py-24 bg-white border-y border-gray-100">
+        <div class="max-w-6xl mx-auto px-6">
+
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12" data-aos="fade-up">
+                <div class="text-left">
+                    <span class="text-xs font-bold uppercase tracking-[0.18em] text-sage-500">Featured Works</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mt-2">
+                        Engineering &amp; <span class="font-serif italic font-semibold text-forest">Digital Projects.</span>
+                    </h2>
+                    <p class="text-gray-500 text-sm mt-2 max-w-lg">
+                        Key environmental engineering case studies and AI-assisted web applications built during academic research and professional training.
+                    </p>
+                </div>
+
+                <!-- Filter Tabs -->
+                <div class="inline-flex bg-sage-50 p-1.5 rounded-2xl border border-sage-200/70 self-start">
+                    <button id="tabEnv" onclick="switchProjectTab('env')" class="px-5 py-2 rounded-xl text-xs font-semibold bg-forest text-white transition">
+                        Environmental (2)
+                    </button>
+                    <button id="tabTech" onclick="switchProjectTab('tech')" class="px-5 py-2 rounded-xl text-xs font-semibold text-gray-600 hover:text-forest transition">
+                        Web &amp; AI Bootcamp (3)
+                    </button>
+                </div>
+            </div>
+
+            <!-- TAB 1: ENVIRONMENTAL ENGINEERING -->
+            <div id="envProjects" class="grid grid-cols-1 md:grid-cols-2 gap-8" data-aos="fade-up">
+
+                <!-- Card 1: Drainage Surakarta -->
+                <div class="bg-cream rounded-3xl border border-gray-200/80 overflow-hidden group hover:shadow-xl hover:border-sage-300 transition duration-300 cursor-pointer flex flex-col"
+                     onclick="openProjectModal('drainage')">
+                    <div class="h-60 bg-sage-100 relative overflow-hidden">
+                        <div class="absolute inset-0 flex flex-col items-center justify-center text-forest/60 text-xs z-0">
+                            <i class="fas fa-map text-3xl mb-2 opacity-50"></i>
+                            <span>Simpan visual peta di <code>images/project-drainase.png</code></span>
+                        </div>
+                        <img src="images/project-drainase.png" alt="Drainage System Evaluation Surakarta"
+                             onerror="this.classList.add('hidden')"
+                             class="relative z-10 w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <div class="absolute bottom-3 left-4 z-20 flex flex-wrap gap-2">
+                            <span class="bg-forest/90 text-white text-xs font-semibold px-3 py-1 rounded-lg">-74% Runoff</span>
+                            <span class="bg-sage-200 text-forest text-xs font-bold px-3 py-1 rounded-lg">-81% Flooding</span>
+                        </div>
+                    </div>
+                    <div class="p-7 flex-1 flex flex-col justify-between text-left">
+                        <div>
+                            <p class="text-xs font-semibold text-sage-500 mb-1.5">Final Project • Sep 2025 – Apr 2026</p>
+                            <h3 class="text-xl font-bold text-gray-900 mb-3 leading-snug group-hover:text-forest transition">
+                                Drainage System Evaluation — Kali Gajah Putih, Surakarta
+                            </h3>
+                            <p class="text-sm text-gray-600 leading-relaxed mb-5">
+                                Evaluated hydraulic capacity against rainfall runoff fluctuations and designed Sustainable Urban Drainage Systems (SUDS) channel mitigation within Surakarta's land constraints.
+                            </p>
+                        </div>
+                        <div class="flex items-center justify-between pt-4 border-t border-gray-200/70">
+                            <div class="flex gap-2">
+                                <span class="bg-white border border-gray-200 text-xs font-semibold px-3 py-1 rounded-lg">QGIS</span>
+                                <span class="bg-white border border-gray-200 text-xs font-semibold px-3 py-1 rounded-lg">AutoCAD</span>
+                            </div>
+                            <span class="text-xs font-bold text-forest inline-flex items-center gap-1">
+                                Case Study <i class="fas fa-arrow-right text-[10px]"></i>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2: BSF Maggot Research -->
+                <div class="bg-cream rounded-3xl border border-gray-200/80 overflow-hidden group hover:shadow-xl hover:border-sage-300 transition duration-300 cursor-pointer flex flex-col"
+                     onclick="openProjectModal('bsf')">
+                    <div class="h-60 bg-sage-100 relative overflow-hidden">
+                        <div class="absolute inset-0 flex flex-col items-center justify-center text-forest/60 text-xs z-0">
+                            <i class="fas fa-microscope text-3xl mb-2 opacity-50"></i>
+                            <span>Simpan foto riset di <code>images/project-bsf.png</code></span>
+                        </div>
+                        <img src="images/project-bsf.png" alt="BSF Maggot Research"
+                             onerror="this.classList.add('hidden')"
+                             class="relative z-10 w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <div class="absolute bottom-3 left-4 z-20 flex flex-wrap gap-2">
+                            <span class="bg-forest/90 text-white text-xs font-semibold px-3 py-1 rounded-lg">Official HaKI</span>
+                            <span class="bg-white text-forest text-xs font-bold px-3 py-1 rounded-lg">Publication</span>
+                        </div>
+                    </div>
+                    <div class="p-7 flex-1 flex flex-col justify-between text-left">
+                        <div>
+                            <p class="text-xs font-semibold text-sage-500 mb-1.5">Project Assistant • Feb – Aug 2025</p>
+                            <h3 class="text-xl font-bold text-gray-900 mb-3 leading-snug group-hover:text-forest transition">
+                                Starter Effects on BSF Maggot Growth &amp; Nutrition
+                            </h3>
+                            <p class="text-sm text-gray-600 leading-relaxed mb-5">
+                                Experimental greenhouse bioconversion research evaluating EM4 fermentation starters in organic waste on Black Soldier Fly larval growth, pH stability, and nutritional yield.
+                            </p>
+                        </div>
+                        <div class="flex items-center justify-between pt-4 border-t border-gray-200/70">
+                            <div class="flex gap-2">
+                                <span class="bg-white border border-gray-200 text-xs font-semibold px-3 py-1 rounded-lg">R Statistics</span>
+                                <span class="bg-white border border-gray-200 text-xs font-semibold px-3 py-1 rounded-lg">Bioconversion</span>
+                            </div>
+                            <span class="text-xs font-bold text-forest inline-flex items-center gap-1">
+                                Case Study <i class="fas fa-arrow-right text-[10px]"></i>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- TAB 2: WEB & AI BOOTCAMP (3 KOLOM + LIVE DEMO) -->
+            <div id="techProjects" class="hidden grid-cols-1 md:grid-cols-3 gap-6 text-left">
+                <div class="md:col-span-3 bg-sage-50 border border-sage-200 rounded-3xl p-6">
+                    <p class="text-xs font-bold uppercase tracking-wider text-sage-500">Continuous Professional Development • 112 Hours</p>
+                    <h3 class="text-lg font-bold text-gray-900 mt-1">Future Innovators Bootcamp — Web Programming with AI</h3>
+                    <p class="text-sm text-gray-600 mt-1">Organized by BBPVP Semarang &amp; Yayasan Plan International Indonesia. Designed, built, and deployed three full-stack operational web applications.</p>
+                </div>
+
+                <!-- Web 1: CV Batik Larasati -->
+                <div class="bg-cream rounded-3xl p-6 border border-gray-200/80 flex flex-col justify-between">
+                    <div>
+                        <span class="bg-sage-100 text-forest text-[11px] font-semibold px-3 py-1 rounded-lg">Capstone Project</span>
+                        <h4 class="text-lg font-bold text-gray-900 mt-3 mb-2">CV Batik Larasati — Finance &amp; Accounting</h4>
+                        <p class="text-sm text-gray-600 mb-5">Accounting &amp; operational system with automated CSV/Excel bank mutation import, anti-duplication checks, and cash-flow journaling.</p>
+                    </div>
+                    <a href="https://cv-batik-larasati.netlify.app/" target="_blank" class="inline-flex items-center gap-2 text-xs font-bold text-forest hover:text-sage-500 transition w-max">
+                        <i class="fas fa-external-link-alt"></i> Live Demo
+                    </a>
+                </div>
+
+                <!-- Web 2: Portal HRIS Sedap -->
+                <div class="bg-cream rounded-3xl p-6 border border-gray-200/80 flex flex-col justify-between">
+                    <div>
+                        <span class="bg-sage-100 text-forest text-[11px] font-semibold px-3 py-1 rounded-lg">HRIS Web Portal</span>
+                        <h4 class="text-lg font-bold text-gray-900 mt-3 mb-2">Portal HRIS Sedap</h4>
+                        <p class="text-sm text-gray-600 mb-5">Human Resource Information System featuring an HRD dashboard, employee attendance monitoring, and leave approval workflows.</p>
+                    </div>
+                    <a href="https://sedap-hris-portal.netlify.app/" target="_blank" class="inline-flex items-center gap-2 text-xs font-bold text-forest hover:text-sage-500 transition w-max">
+                        <i class="fas fa-external-link-alt"></i> Live Demo
+                    </a>
+                </div>
+
+                <!-- Web 3: Dapur Nia -->
+                <div class="bg-cream rounded-3xl p-6 border border-gray-200/80 flex flex-col justify-between">
+                    <div>
+                        <span class="bg-sage-100 text-forest text-[11px] font-semibold px-3 py-1 rounded-lg">Catering Web App</span>
+                        <h4 class="text-lg font-bold text-gray-900 mt-3 mb-2">Dapur Nia — Katering Harian</h4>
+                        <p class="text-sm text-gray-600 mb-5">Firestore-connected catering management app for real-time daily menu updates, portion stock tracking, and pricing control.</p>
+                    </div>
+                    <a href="https://dapur-nia-project.netlify.app/" target="_blank" class="inline-flex items-center gap-2 text-xs font-bold text-forest hover:text-sage-500 transition w-max">
+                        <i class="fas fa-external-link-alt"></i> Live Demo
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ================= PORTFOLIO VISUAL GALLERY (UNIFORM GRID + FILTER) ================= -->
+    <section id="portfolio" class="py-24 bg-cream border-b border-gray-100">
+        <div class="max-w-6xl mx-auto px-6">
+
+            <!-- Header & Filter Tabs -->
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12" data-aos="fade-up">
+                <div class="text-left">
+                    <span class="text-xs font-bold uppercase tracking-[0.18em] text-sage-500">Visual Archive</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mt-2">
+                        Portfolio <span class="font-serif italic font-semibold text-forest">Showcase.</span>
+                    </h2>
+                    <p class="text-gray-500 text-sm mt-2 max-w-xl">
+                        Selected technical drawings, GIS spatial maps, SWMM drainage models, web interfaces, and organization campaign designs. Click any item to inspect full resolution.
+                    </p>
+                </div>
+
+                <!-- Filter Buttons -->
+                <div class="flex flex-wrap gap-2 self-start" id="portfolioFilters">
+                    <button onclick="filterPortfolio('all', this)" class="pf-btn px-4 py-2 rounded-xl text-xs font-semibold bg-forest text-white transition">
+                        All (13)
+                    </button>
+                    <button onclick="filterPortfolio('engineering', this)" class="pf-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white border border-gray-200 text-gray-600 hover:border-forest hover:text-forest transition">
+                        GIS &amp; CAD (6)
+                    </button>
+                    <button onclick="filterPortfolio('web', this)" class="pf-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white border border-gray-200 text-gray-600 hover:border-forest hover:text-forest transition">
+                        Web UI (3)
+                    </button>
+                    <button onclick="filterPortfolio('design', this)" class="pf-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white border border-gray-200 text-gray-600 hover:border-forest hover:text-forest transition">
+                        Design &amp; Campaigns (4)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Uniform Grid (Semua Card Sama Besar & Gambar Tampil Utuh) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" data-aos="fade-up">
+
+                <!-- 1. QGIS Map 1 (FORMAT PDF) -->
+                <div class="pf-item flex flex-col h-full bg-white rounded-2xl border border-gray-200/80 overflow-hidden group cursor-pointer hover:shadow-xl hover:border-sage-300 transition"
+                     data-category="engineering"
+                     onclick="openPortfolioModal('QGIS Spatial Catchment Map — Surakarta', 'GIS & CAD • QGIS (PDF)', 'Spatial mapping of the Kali Gajah Putih drainage sub-system in Surakarta City, detailing sub-catchment boundaries and land use.', 'assets/QGIS/kaliGajahPutih.pdf')">
+                    <div class="relative bg-sage-50 h-56 shrink-0 overflow-hidden flex items-center justify-center">
+                        <iframe src="assets/QGIS/kaliGajahPutih.pdf#toolbar=0&navpanes=0&scrollbar=0&view=Fit"
+                                scrolling="no"
+                                class="absolute inset-0 z-10 w-full h-full border-0 pointer-events-none bg-white">
+                        </iframe>
+                        <span class="absolute top-3 left-3 z-20 bg-forest/90 text-white text-[10px] font-bold px-2.5 py-1 rounded-md shadow-sm">
+                            <i class="far fa-file-pdf mr-1"></i> PDF
+                        </span>
+                        <span class="absolute top-3 right-3 z-20 w-8 h-8 rounded-lg bg-white/90 text-forest flex items-center justify-center opacity-0 group-hover:opacity-100 transition shadow">
+                            <i class="fas fa-expand-alt text-xs"></i>
+                        </span>
+                    </div>
+                    <div class="p-4 text-left flex-1 flex flex-col justify-center">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-sage-500">QGIS Mapping</span>
+                        <h3 class="font-bold text-sm text-gray-900 mt-0.5 line-clamp-2">Kali Gajah Putih Catchment Map</h3>
+                    </div>
+                </div>
+
+                <!-- 2. SWMM Model -->
+                <div class="pf-item flex flex-col h-full bg-white rounded-2xl border border-gray-200/80 overflow-hidden group cursor-pointer hover:shadow-xl hover:border-sage-300 transition"
+                     data-category="engineering"
+                     onclick="openPortfolioModal('EPA SWMM Drainage Network Modeling', 'GIS & CAD • EPA SWMM', 'Hydrological & hydraulic simulation model mapping subcatchments, junctions, conduits, and surface runoff behavior.', 'images/portfolio/swmm-model.png')">
+                    <div class="relative bg-sage-50 h-56 shrink-0 overflow-hidden flex items-center justify-center">
+                        <span class="text-[11px] text-gray-400 p-4 text-center z-0"><code>images/portfolio/swmm-model.png</code></span>
+                        <img src="images/portfolio/swmm-model.png" alt="EPA SWMM Network Model" onerror="this.classList.add('hidden')" class="absolute inset-0 z-10 w-full h-full object-contain p-2 group-hover:scale-[1.03] transition duration-500">
+                        <span class="absolute top-3 right-3 z-20 w-8 h-8 rounded-lg bg-white/90 text-forest flex items-center justify-center opacity-0 group-hover:opacity-100 transition shadow">
+                            <i class="fas fa-expand-alt text-xs"></i>
+                        </span>
+                    </div>
+                    <div class="p-4 text-left flex-1 flex flex-col justify-center">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-sage-500">Hydrological Model</span>
+                        <h3 class="font-bold text-sm text-gray-900 mt-0.5 line-clamp-2">SWMM Subcatchment Network</h3>
+                    </div>
+                </div>
+
+                <!-- 3. AutoCAD Detail Sumur Resapan -->
+                <div class="pf-item flex flex-col h-full bg-white rounded-2xl border border-gray-200/80 overflow-hidden group cursor-pointer hover:shadow-xl hover:border-sage-300 transition"
+                     data-category="engineering"
+                     onclick="openPortfolioModal('Control Basin & Infiltration Well Detail', 'GIS & CAD • AutoCAD', 'Technical engineering detail drawing of Bak Pengontrol (1:25) and Sumur Resapan (1:75) designed for Sustainable Urban Drainage Systems (SUDS).', 'images/portfolio/autocad-sumur-resapan.png')">
+                    <div class="relative bg-sage-50 h-56 shrink-0 overflow-hidden flex items-center justify-center">
+                        <span class="text-[11px] text-gray-400 p-4 text-center z-0"><code>images/portfolio/autocad-sumur-resapan.png</code></span>
+                        <img src="images/portfolio/autocad-sumur-resapan.png" alt="AutoCAD Detail Sumur Resapan" onerror="this.classList.add('hidden')" class="absolute inset-0 z-10 w-full h-full object-contain p-2 group-hover:scale-[1.03] transition duration-500">
+                        <span class="absolute top-3 right-3 z-20 w-8 h-8 rounded-lg bg-white/90 text-forest flex items-center justify-center opacity-0 group-hover:opacity-100 transition shadow">
+                            <i class="fas fa-expand-alt text-xs"></i>
+                        </span>
+                    </div>
+                    <div class="p-4 text-left flex-1 flex flex-col justify-center">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-sage-500">AutoCAD Technical Drawing</span>
+                        <h3 class="font-bold text-sm text-gray-900 mt-0.5 line-clamp-2">Detail Bak Pengontrol &amp; Sumur Resapan</h3>
+                    </div>
+                </div>
+
+                <!-- 4. QGIS Flood Inundation Map -->
+                <div class="pf-item flex flex-col h-full bg-white rounded-2xl border border-gray-200/80 overflow-hidden group cursor-pointer hover:shadow-xl hover:border-sage-300 transition"
+                     data-category="engineering"
+                     onclick="openPortfolioModal('Flood-Prone Zone Analysis Map', 'GIS & CAD • QGIS', 'Spatial visualization highlighting critical flood-prone zones and overflow areas across the Kali Gajah Putih Sub-System.', 'images/portfolio/qgis-map-2.png')">
+                    <div class="relative bg-sage-50 h-56 shrink-0 overflow-hidden flex items-center justify-center">
+                        <span class="text-[11px] text-gray-400 p-4 text-center z-0"><code>images/portfolio/qgis-map-2.png</code></span>
+                        <img src="images/portfolio/qgis-map-2.png" alt="QGIS Flood Zone Map" onerror="this.classList.add('hidden')" class="absolute inset-0 z-10 w-full h-full object-contain p-2 group-hover:scale-[1.03] transition duration-500">
+                        <span class="absolute top-3 right-3 z-20 w-8 h-8 rounded-lg bg-white/90 text-forest flex items-center justify-center opacity-0 group-hover:opacity-100 transition shadow">
+                            <i class="fas fa-expand-alt text-xs"></i>
+                        </span>
+                    </div>
+                    <div class="p-4 text-left flex-1 flex flex-col justify-center">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-sage-500">QGIS Analysis</span>
+                        <h3 class="font-bold text-sm text-gray-900 mt-0.5 line-clamp-2">Flood Vulnerability &amp; Zoning Map</h3>
+                    </div>
+                </div>
+
+                <!-- 5. AutoCAD Cross Section -->
+                <div class="pf-item flex flex-col h-full bg-white rounded-2xl border border-gray-200/80 overflow-hidden group cursor-pointer hover:shadow-xl hover:border-sage-300 transition"
+                     data-category="engineering"
+                     onclick="openPortfolioModal('Existing vs. Redesigned Drainage Cross-Section', 'GIS & CAD • AutoCAD', 'Scale 1:50 comparative cross-section drawing of existing drainage channel and optimized redesign on Jl. Apel III (C314).', 'images/portfolio/autocad-potongan-saluran.png')">
+                    <div class="relative bg-sage-50 h-56 shrink-0 overflow-hidden flex items-center justify-center">
+                        <span class="text-[11px] text-gray-400 p-4 text-center z-0"><code>images/portfolio/autocad-potongan-saluran.png</code></span>
+                        <img src="images/portfolio/autocad-potongan-saluran.png" alt="AutoCAD Cross Section" onerror="this.classList.add('hidden')" class="absolute inset-0 z-10 w-full h-full object-contain p-2 group-hover:scale-[1.03] transition duration-500">
+                        <span class="absolute top-3 right-3 z-20 w-8 h-8 rounded-lg bg-white/90 text-forest flex items-center justify-center opacity-0 group-hover:opacity-100 transition shadow">
+                            <i class="fas fa-expand-alt text-xs"></i>
+                        </span>
+                    </div>
+                    <div class="p-4 text-left flex-1 flex flex-col justify-center">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-sage-500">AutoCAD Redesign</span>
+                        <h3 class="font-bold text-sm text-gray-900 mt-0.5 line-clamp-2">Potongan Melintang Saluran Jl. Apel III</h3>
+                    </div>
+                </div>
+
+                <!-- 6. QGIS Map 3 -->
+                <div class="pf-item flex flex-col h-full bg-white rounded-2xl border border-gray-200/80 overflow-hidden group cursor-pointer hover:shadow-xl hover:border-sage-300 transition"
+                     data-category="engineering"
+                     onclick="openPortfolioModal('Drainage Sub-Area Thematic Map', 'GIS & CAD • QGIS', 'Detailed thematic map illustrating sub-area classification and network layout within the Surakarta drainage evaluation study.', 'images/portfolio/qgis-map-3.png')">
+                    <div class="relative bg-sage-50 h-56 shrink-0 overflow-hidden flex items-center justify-center">
+                        <span class="text-[11px] text-gray-400 p-4 text-center z-0"><code>images/portfolio/qgis-map-3.png</code></span>
+                        <img src="images/portfolio/qgis-map-3.png" alt="QGIS Thematic Map" onerror="this.classList.add('hidden')" class="absolute inset-0 z-10 w-full h-full object-contain p-2 group-hover:scale-[1.03] transition duration-500">
+                        <span class="absolute top-3 right-3 z-20 w-8 h-8 rounded-lg bg-white/90 text-forest flex items-center justify-center opacity-0 group-hover:opacity-100 transition shadow">
+                            <i class="fas fa-expand-alt text-xs"></i>
+                        </span>
+                    </div>
+                    <div class="p-4 text-left flex-1 flex flex-col justify-center">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-sage-500">QGIS Mapping</span>
+                        <h3 class="font-bold text-sm text-gray-900 mt-0.5 line-clamp-2">Sub-System Thematic Zoning Map</h3>
+                    </div>
+                </div>
+
+                <!-- 7. Web UI: CV Batik Larasati -->
+                <div class="pf-item flex flex-col h-full bg-white rounded-2xl border border-gray-200/80 overflow-hidden group cursor-pointer hover:shadow-xl hover:border-sage-300 transition"
+                     data-category="web"
+                     onclick="openPortfolioModal('CV Batik Larasati — Import Mutasi Bank', 'Web UI • Finance & Accounting', 'Web-based accounting system with CSV/Excel bank statement import, automatic duplicate prevention, and real-time cash & journal tracking.', 'assets/web/prev-batiklaras.jpeg', 'https://cv-batik-larasati.netlify.app/')">
+                    <div class="relative bg-sage-50 h-56 shrink-0 overflow-hidden flex items-center justify-center">
+                        <span class="text-[11px] text-gray-400 p-4 text-center z-0"><code>assets/web/prev-batiklaras.jpeg</code></span>
+                        <img src="assets/web/prev-batiklaras.jpeg" alt="CV Batik Larasati Web UI" onerror="this.classList.add('hidden')" class="absolute inset-0 z-10 w-full h-full object-contain p-2 group-hover:scale-[1.03] transition duration-500">
+                        <span class="absolute top-3 right-3 z-20 w-8 h-8 rounded-lg bg-white/90 text-forest flex items-center justify-center opacity-0 group-hover:opacity-100 transition shadow">
+                            <i class="fas fa-expand-alt text-xs"></i>
+                        </span>
+                    </div>
+                    <div class="p-4 text-left flex-1 flex flex-col justify-between gap-3">
+                        <div>
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-sage-500">Web App UI</span>
+                            <h3 class="font-bold text-sm text-gray-900 mt-0.5 line-clamp-2">CV Batik Larasati — Keuangan &amp; Akuntansi</h3>
+                        </div>
+                        <a href="https://cv-batik-larasati.netlify.app/" target="_blank" onclick="event.stopPropagation();" class="inline-flex items-center gap-1.5 text-xs font-bold text-forest hover:text-sage-500 transition w-max">
+                            <i class="fas fa-external-link-alt text-[11px]"></i> Live Demo
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 8. Web UI: Portal HRIS Sedap -->
+                <div class="pf-item flex flex-col h-full bg-white rounded-2xl border border-gray-200/80 overflow-hidden group cursor-pointer hover:shadow-xl hover:border-sage-300 transition"
+                     data-category="web"
+                     onclick="openPortfolioModal('Portal HRIS Sedap — Dasbor HRD', 'Web UI • HRIS Portal', 'Human Resource Information System dashboard monitoring pending leave approvals, daily employee attendance, lateness, and staff directory.', 'assets/web/prev-hris.jpeg', 'https://sedap-hris-portal.netlify.app/')">
+                    <div class="relative bg-sage-50 h-56 shrink-0 overflow-hidden flex items-center justify-center">
+                        <span class="text-[11px] text-gray-400 p-4 text-center z-0"><code>assets/web/prev-hris.jpeg</code></span>
+                        <img src="assets/web/prev-hris.jpeg" alt="Portal HRIS Sedap" onerror="this.classList.add('hidden')" class="absolute inset-0 z-10 w-full h-full object-contain p-2 group-hover:scale-[1.03] transition duration-500">
+                        <span class="absolute top-3 right-3 z-20 w-8 h-8 rounded-lg bg-white/90 text-forest flex items-center justify-center opacity-0 group-hover:opacity-100 transition shadow">
+                            <i class="fas fa-expand-alt text-xs"></i>
+                        </span>
+                    </div>
+                    <div class="p-4 text-left flex-1 flex flex-col justify-between gap-3">
+                        <div>
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-sage-500">Web App UI</span>
+                            <h3 class="font-bold text-sm text-gray-900 mt-0.5 line-clamp-2">Portal HRIS Sedap — Dasbor HRD</h3>
+                        </div>
+                        <a href="https://sedap-hris-portal.netlify.app/" target="_blank" onclick="event.stopPropagation();" class="inline-flex items-center gap-1.5 text-xs font-bold text-forest hover:text-sage-500 transition w-max">
+                            <i class="fas fa-external-link-alt text-[11px]"></i> Live Demo
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 9. Web UI: Dapur Nia -->
+                <div class="pf-item flex flex-col h-full bg-white rounded-2xl border border-gray-200/80 overflow-hidden group cursor-pointer hover:shadow-xl hover:border-sage-300 transition"
+                     data-category="web"
+                     onclick="openPortfolioModal('Dapur Nia — Kelola Menu Harian', 'Web UI • Catering Management', 'Firestore-powered catering web app for managing daily menus, portion availability, sold-out status, and per-portion pricing.', 'assets/web/prev-dapurnia.jpeg', 'https://dapur-nia-project.netlify.app/')">
+                    <div class="relative bg-sage-50 h-56 shrink-0 overflow-hidden flex items-center justify-center">
+                        <span class="text-[11px] text-gray-400 p-4 text-center z-0"><code>assets/web/prev-dapurnia.jpeg</code></span>
+                        <img src="assets/web/prev-dapurnia.jpeg" alt="Dapur Nia Web UI" onerror="this.classList.add('hidden')" class="absolute inset-0 z-10 w-full h-full object-contain p-2 group-hover:scale-[1.03] transition duration-500">
+                        <span class="absolute top-3 right-3 z-20 w-8 h-8 rounded-lg bg-white/90 text-forest flex items-center justify-center opacity-0 group-hover:opacity-100 transition shadow">
+                            <i class="fas fa-expand-alt text-xs"></i>
+                        </span>
+                    </div>
+                    <div class="p-4 text-left flex-1 flex flex-col justify-between gap-3">
+                        <div>
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-sage-500">Web App UI</span>
+                            <h3 class="font-bold text-sm text-gray-900 mt-0.5 line-clamp-2">Dapur Nia — Katering Harian</h3>
+                        </div>
+                        <a href="https://dapur-nia-project.netlify.app/" target="_blank" onclick="event.stopPropagation();" class="inline-flex items-center gap-1.5 text-xs font-bold text-forest hover:text-sage-500 transition w-max">
+                            <i class="fas fa-external-link-alt text-[11px]"></i> Live Demo
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 10. Poster Open Donasi Enviro Charity -->
+                <div class="pf-item flex flex-col h-full bg-white rounded-2xl border border-gray-200/80 overflow-hidden group cursor-pointer hover:shadow-xl hover:border-sage-300 transition"
+                     data-category="design"
+                     onclick="openPortfolioModal('Open Donasi — Enviro Charity Poster', 'Design & Campaign • HMTL UNDIP', 'Campaign poster for Enviro Charity clothing and fundraising drive supporting Komunitas Rumpin Bangjo Semarang.', 'images/portfolio/design-open-donasi.png')">
+                    <div class="relative bg-sage-50 h-56 shrink-0 overflow-hidden flex items-center justify-center">
+                        <span class="text-[11px] text-gray-400 p-4 text-center z-0"><code>images/portfolio/design-open-donasi.png</code></span>
+                        <img src="images/portfolio/design-open-donasi.png" alt="Open Donasi Enviro Charity Poster" onerror="this.classList.add('hidden')" class="absolute inset-0 z-10 w-full h-full object-contain p-2 group-hover:scale-[1.03] transition duration-500">
+                        <span class="absolute top-3 right-3 z-20 w-8 h-8 rounded-lg bg-white/90 text-forest flex items-center justify-center opacity-0 group-hover:opacity-100 transition shadow">
+                            <i class="fas fa-expand-alt text-xs"></i>
+                        </span>
+                    </div>
+                    <div class="p-4 text-left flex-1 flex flex-col justify-center">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-sage-500">Campaign Poster</span>
+                        <h3 class="font-bold text-sm text-gray-900 mt-0.5 line-clamp-2">Open Donasi — Enviro Charity</h3>
+                    </div>
+                </div>
+
+                <!-- 11. Design: Open Recruitment Envolunteer -->
+                <div class="pf-item flex flex-col h-full bg-white rounded-2xl border border-gray-200/80 overflow-hidden group cursor-pointer hover:shadow-xl hover:border-sage-300 transition"
+                     data-category="design"
+                     onclick="openPortfolioModal('Open Recruitment Envolunteer 2024', 'Design & Campaign • HMTL UNDIP', 'Social media publication design for Enviro Mengajar x Enviro Charity volunteer recruitment.', 'images/portfolio/design-oprec.png')">
+                    <div class="relative bg-sage-50 h-56 shrink-0 overflow-hidden flex items-center justify-center">
+                        <span class="text-[11px] text-gray-400 p-4 text-center z-0"><code>images/portfolio/design-oprec.png</code></span>
+                        <img src="images/portfolio/design-oprec.png" alt="Open Recruitment Envolunteer" onerror="this.classList.add('hidden')" class="absolute inset-0 z-10 w-full h-full object-contain p-2 group-hover:scale-[1.03] transition duration-500">
+                        <span class="absolute top-3 right-3 z-20 w-8 h-8 rounded-lg bg-white/90 text-forest flex items-center justify-center opacity-0 group-hover:opacity-100 transition shadow">
+                            <i class="fas fa-expand-alt text-xs"></i>
+                        </span>
+                    </div>
+                    <div class="p-4 text-left flex-1 flex flex-col justify-center">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-sage-500">Social Media Feed</span>
+                        <h3 class="font-bold text-sm text-gray-900 mt-0.5 line-clamp-2">Open Recruitment Envolunteer</h3>
+                    </div>
+                </div>
+
+                <!-- 12. Design: Timeline Envolunteer -->
+                <div class="pf-item flex flex-col h-full bg-white rounded-2xl border border-gray-200/80 overflow-hidden group cursor-pointer hover:shadow-xl hover:border-sage-300 transition"
+                     data-category="design"
+                     onclick="openPortfolioModal('Envolunteer 2024 Recruitment Timeline', 'Design & Campaign • HMTL UNDIP', 'Informational timeline graphic outlining open recruitment, closing, announcement, and first gathering dates.', 'images/portfolio/design-timeline.png')">
+                    <div class="relative bg-sage-50 h-56 shrink-0 overflow-hidden flex items-center justify-center">
+                        <span class="text-[11px] text-gray-400 p-4 text-center z-0"><code>images/portfolio/design-timeline.png</code></span>
+                        <img src="images/portfolio/design-timeline.png" alt="Timeline Envolunteer" onerror="this.classList.add('hidden')" class="absolute inset-0 z-10 w-full h-full object-contain p-2 group-hover:scale-[1.03] transition duration-500">
+                        <span class="absolute top-3 right-3 z-20 w-8 h-8 rounded-lg bg-white/90 text-forest flex items-center justify-center opacity-0 group-hover:opacity-100 transition shadow">
+                            <i class="fas fa-expand-alt text-xs"></i>
+                        </span>
+                    </div>
+                    <div class="p-4 text-left flex-1 flex flex-col justify-center">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-sage-500">Social Media Feed</span>
+                        <h3 class="font-bold text-sm text-gray-900 mt-0.5 line-clamp-2">Timeline — Envolunteer 2024</h3>
+                    </div>
+                </div>
+
+                <!-- 13. Design: Closed Recruitment Envolunteer -->
+                <div class="pf-item flex flex-col h-full bg-white rounded-2xl border border-gray-200/80 overflow-hidden group cursor-pointer hover:shadow-xl hover:border-sage-300 transition"
+                     data-category="design"
+                     onclick="openPortfolioModal('Closed Recruitment Envolunteer 2024', 'Design & Campaign • HMTL UNDIP', 'Closing announcement graphic for Enviro Mengajar x Enviro Charity volunteer recruitment.', 'images/portfolio/design-closed.png')">
+                    <div class="relative bg-sage-50 h-56 shrink-0 overflow-hidden flex items-center justify-center">
+                        <span class="text-[11px] text-gray-400 p-4 text-center z-0"><code>images/portfolio/design-closed.png</code></span>
+                        <img src="images/portfolio/design-closed.png" alt="Closed Recruitment Envolunteer" onerror="this.classList.add('hidden')" class="absolute inset-0 z-10 w-full h-full object-contain p-2 group-hover:scale-[1.03] transition duration-500">
+                        <span class="absolute top-3 right-3 z-20 w-8 h-8 rounded-lg bg-white/90 text-forest flex items-center justify-center opacity-0 group-hover:opacity-100 transition shadow">
+                            <i class="fas fa-expand-alt text-xs"></i>
+                        </span>
+                    </div>
+                    <div class="p-4 text-left flex-1 flex flex-col justify-center">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-sage-500">Social Media Feed</span>
+                        <h3 class="font-bold text-sm text-gray-900 mt-0.5 line-clamp-2">Closed Recruitment Envolunteer</h3>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= EXPERIENCE SECTION (ASYMMETRIC 2-COLUMN ACCORDION) ================= -->
+    <section id="experience" class="py-24 max-w-6xl mx-auto px-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+
+            <!-- Kolom Kiri (Sticky Intro) -->
+            <div class="lg:col-span-4 text-left lg:sticky lg:top-28" data-aos="fade-right">
+                <span class="text-xs font-bold uppercase tracking-[0.18em] text-sage-500">Track Record</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mt-2 mb-4 leading-snug">
+                    Field, Industry &amp; <span class="font-serif italic font-semibold text-forest">Leadership.</span>
+                </h2>
+                <p class="text-sm text-gray-600 leading-relaxed mb-6">
+                    Click each experience bar to view specific contributions in manufacturing HSE inspections, regulatory reviews, field surveys, and technical mentoring.
+                </p>
+                <div class="bg-forest text-white rounded-3xl p-6">
+                    <p class="text-xs text-sage-200 uppercase font-semibold tracking-wider">Primary Focus</p>
+                    <p class="text-sm font-medium mt-1.5 leading-relaxed">
+                        Environmental Permitting, AMDAL Compliance &amp; Industrial OHS (SMK3).
+                    </p>
+                </div>
+            </div>
+
+            <!-- Kolom Kanan (Accordion Bars + Tombol Bukti PDF) -->
+            <div class="lg:col-span-8 space-y-3.5 text-left" data-aos="fade-left">
+
+                <!-- 1. PT Primatexco Indonesia -->
+                <div class="accordion-item active bg-white border border-gray-200 rounded-2xl px-6 py-5 cursor-pointer transition duration-300" onclick="toggleAccordion(this)">
+                    <div class="flex items-center justify-between gap-4">
+                        <div>
+                            <p class="text-xs font-semibold text-sage-500">Jan 2025 – Feb 2025 • Manufacturing HSE</p>
+                            <h3 class="text-base sm:text-lg font-bold text-gray-900 mt-0.5">HSE Intern — PT Primatexco Indonesia</h3>
+                        </div>
+                        <span class="acc-icon w-9 h-9 shrink-0 rounded-xl bg-sage-50 text-forest flex items-center justify-center transition duration-300">
+                            <i class="fas fa-plus text-xs"></i>
+                        </span>
+                    </div>
+                    <div class="accordion-content">
+                        <p class="text-sm text-gray-700 pt-3.5 leading-relaxed">
+                            Evaluated Occupational Health and Safety Management System (<strong>SMK3</strong>) implementation and conducted field safety inspections within a manufacturing environment.
+                        </p>
+                        <div class="pt-4">
+                            <button type="button"
+                                    onclick="event.stopPropagation(); openCertModal('HSE Internship Certificate', 'PT Primatexco Indonesia', 'assets/sertifikat/hse-primatexco.pdf')"
+                                    class="inline-flex items-center gap-2 bg-white hover:bg-forest text-forest hover:text-white border border-forest/20 text-xs font-semibold px-4 py-2 rounded-xl transition shadow-sm">
+                                <i class="far fa-file-pdf"></i> View Certificate / Proof
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. DLHK Central Java -->
+                <div class="accordion-item bg-white border border-gray-200 rounded-2xl px-6 py-5 cursor-pointer transition duration-300" onclick="toggleAccordion(this)">
+                    <div class="flex items-center justify-between gap-4">
+                        <div>
+                            <p class="text-xs font-semibold text-gray-400">Provincial Environmental Agency</p>
+                            <h3 class="text-base sm:text-lg font-bold text-gray-900 mt-0.5">Environmental Compliance — DLHK Central Java</h3>
+                        </div>
+                        <span class="acc-icon w-9 h-9 shrink-0 rounded-xl bg-sage-50 text-forest flex items-center justify-center transition duration-300">
+                            <i class="fas fa-plus text-xs"></i>
+                        </span>
+                    </div>
+                    <div class="accordion-content">
+                        <p class="text-sm text-gray-700 pt-3.5 leading-relaxed">
+                            Assisted with environmental document compliance verification and participated in document evaluations against applicable environmental regulations.
+                        </p>
+                        <div class="pt-4">
+                            <button type="button"
+                                    onclick="event.stopPropagation(); openCertModal('Environmental Compliance Support', 'DLHK Central Java', 'assets/sertifikat/Surat Keterangan Magang DLHK Jawa Tengah_Ayu Fitriyani Anwar.pdf')"
+                                    class="inline-flex items-center gap-2 bg-white hover:bg-forest text-forest hover:text-white border border-forest/20 text-xs font-semibold px-4 py-2 rounded-xl transition shadow-sm">
+                                <i class="far fa-file-pdf"></i> View Certificate / Proof
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. PT Krida Karya Advisory -->
+                <div class="accordion-item bg-white border border-gray-200 rounded-2xl px-6 py-5 cursor-pointer transition duration-300" onclick="toggleAccordion(this)">
+                    <div class="flex items-center justify-between gap-4">
+                        <div>
+                            <p class="text-xs font-semibold text-gray-400">Field Assessment • Semarang City</p>
+                            <h3 class="text-base sm:text-lg font-bold text-gray-900 mt-0.5">EHRA Surveyor — PT Krida Karya Advisory</h3>
+                        </div>
+                        <span class="acc-icon w-9 h-9 shrink-0 rounded-xl bg-sage-50 text-forest flex items-center justify-center transition duration-300">
+                            <i class="fas fa-plus text-xs"></i>
+                        </span>
+                    </div>
+                    <div class="accordion-content">
+                        <p class="text-sm text-gray-700 pt-3.5 leading-relaxed">
+                            Collected primary household sanitation and environmental health data through structured interviews across Semarang City to support the Environmental Health Risk Assessment (<strong>EHRA</strong>) document.
+                        </p>
+                        <div class="pt-4">
+                            <button type="button"
+                                    onclick="event.stopPropagation(); openCertModal('EHRA Field Surveyor', 'PT Krida Karya Advisory', 'assets/sertifikat/Surat Tugas Enumerator_Ayu Fitriyani Anwar.pdf')"
+                                    class="inline-flex items-center gap-2 bg-white hover:bg-forest text-forest hover:text-white border border-forest/20 text-xs font-semibold px-4 py-2 rounded-xl transition shadow-sm">
+                                <i class="far fa-file-pdf"></i> View Certificate / Proof
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. Mentor Drainase -->
+                <div class="accordion-item bg-white border border-gray-200 rounded-2xl px-6 py-5 cursor-pointer transition duration-300" onclick="toggleAccordion(this)">
+                    <div class="flex items-center justify-between gap-4">
+                        <div>
+                            <p class="text-xs font-semibold text-gray-400">Technical Mentoring</p>
+                            <h3 class="text-base sm:text-lg font-bold text-gray-900 mt-0.5">Mentor — Environmental Drainage Courses</h3>
+                        </div>
+                        <span class="acc-icon w-9 h-9 shrink-0 rounded-xl bg-sage-50 text-forest flex items-center justify-center transition duration-300">
+                            <i class="fas fa-plus text-xs"></i>
+                        </span>
+                    </div>
+                    <div class="accordion-content">
+                        <p class="text-sm text-gray-700 pt-3.5 leading-relaxed">
+                            Mentored 10 students in hydrological rainfall analysis, flood discharge calculations, and urban drainage design using <strong>SWMM</strong>, <strong>AutoCAD</strong>, and <strong>QGIS</strong>.
+                        </p>
+                        <div class="pt-4">
+                            <button type="button"
+                                    onclick="event.stopPropagation(); openCertModal('Drainage Course Mentor Certificate', 'Environmental Drainage Courses', 'assets/sertifikat/mentor-drainase.pdf')"
+                                    class="inline-flex items-center gap-2 bg-white hover:bg-forest text-forest hover:text-white border border-forest/20 text-xs font-semibold px-4 py-2 rounded-xl transition shadow-sm">
+                                <i class="far fa-file-pdf"></i> View Certificate / Proof
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5. HMTL UNDIP -->
+                <div class="accordion-item bg-white border border-gray-200 rounded-2xl px-6 py-5 cursor-pointer transition duration-300" onclick="toggleAccordion(this)">
+                    <div class="flex items-center justify-between gap-4">
+                        <div>
+                            <p class="text-xs font-semibold text-gray-400">Student Organization • UNDIP</p>
+                            <h3 class="text-base sm:text-lg font-bold text-gray-900 mt-0.5">Himpunan Mahasiswa Teknik Lingkungan (HMTL)</h3>
+                        </div>
+                        <span class="acc-icon w-9 h-9 shrink-0 rounded-xl bg-sage-50 text-forest flex items-center justify-center transition duration-300">
+                            <i class="fas fa-plus text-xs"></i>
+                        </span>
+                    </div>
+                    <div class="accordion-content">
+                        <p class="text-sm text-gray-700 pt-3.5 leading-relaxed">
+                            Led social and community initiatives as <strong>Project Lead for Enviro Charity</strong> and <strong>Deputy Coordinator for Enbloodies</strong>.
+                        </p>
+                        <div class="pt-4">
+                            <button type="button"
+                                    onclick="event.stopPropagation(); openCertModal('Organization Leadership Certificate', 'HMTL Universitas Diponegoro', 'assets/sertifikat/hmtl-undip.pdf')"
+                                    class="inline-flex items-center gap-2 bg-white hover:bg-forest text-forest hover:text-white border border-forest/20 text-xs font-semibold px-4 py-2 rounded-xl transition shadow-sm">
+                                <i class="far fa-file-pdf"></i> View Certificate / Proof
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= CERTIFICATES & TRAINING ================= -->
+    <section id="certificates" class="py-24 bg-white border-t border-gray-100">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-left mb-12" data-aos="fade-up">
+                <span class="text-xs font-bold uppercase tracking-[0.18em] text-sage-500">Credentials</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mt-2">
+                    Certificates &amp; <span class="font-serif italic font-semibold text-forest">Training.</span>
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-left" data-aos="fade-up">
+                <!-- Cert 1 (Ganti ke iframe jika file berupa PDF) -->
+                <div class="bg-cream rounded-3xl p-4 border border-gray-200/70 hover:shadow-lg hover:border-sage-300 transition cursor-pointer group"
+                     onclick="openCertModal('Official HaKI — BSF Bioconversion', 'Intellectual Property Recognition', 'images/cert-haki.jpg')">
+                    <div class="h-44 rounded-2xl bg-white relative overflow-hidden flex items-center justify-center p-2 mb-4">
+                        <span class="text-[11px] text-gray-400 text-center z-0"><code>images/cert-haki.jpg</code></span>
+                        <img src="images/cert-haki.jpg" alt="HaKI Certificate" onerror="this.classList.add('hidden')" class="absolute inset-0 w-full h-full object-contain p-2 z-10 group-hover:scale-105 transition">
+                    </div>
+                    <h3 class="font-bold text-sm text-gray-900">Official HaKI — BSF</h3>
+                    <p class="text-xs text-gray-500 mt-1">Research &amp; Publication</p>
+                </div>
+
+                <!-- Cert 2 (FORMAT PDF) -->
+                <div class="bg-cream rounded-3xl p-4 border border-gray-200/70 hover:shadow-lg hover:border-sage-300 transition cursor-pointer group"
+                     onclick="openCertModal('Web Programming with AI (112 Hours)', 'BBPVP Semarang & Plan Indonesia', 'assets/SERTIFikat/Sertifikat Future Innovators Bootcamp_Ayu Fitriyani Anwar.pdf')">
+                    <div class="h-44 rounded-2xl bg-white relative overflow-hidden flex items-center justify-center mb-4">
+                        <iframe src="assets/SERTIFikat/Sertifikat Future Innovators Bootcamp_Ayu Fitriyani Anwar.pdf#toolbar=0&navpanes=0&scrollbar=0&view=Fit"
+                                scrolling="no"
+                                class="absolute inset-0 z-10 w-full h-full border-0 pointer-events-none bg-white">
+                        </iframe>
+                        <span class="absolute top-2.5 left-2.5 z-20 bg-forest/90 text-white text-[10px] font-bold px-2 py-0.5 rounded-md shadow-sm">
+                            <i class="far fa-file-pdf mr-1"></i> PDF
+                        </span>
+                    </div>
+                    <h3 class="font-bold text-sm text-gray-900">Future Innovators Bootcamp</h3>
+                    <p class="text-xs text-gray-500 mt-1">BBPVP Semarang &amp; Plan ID</p>
+                </div>
+
+                <!-- Cert 3 -->
+                <div class="bg-cream rounded-3xl p-4 border border-gray-200/70 hover:shadow-lg hover:border-sage-300 transition cursor-pointer group"
+                     onclick="openCertModal('HSE Internship Certificate', 'PT Primatexco Indonesia', 'images/cert-hse.jpg')">
+                    <div class="h-44 rounded-2xl bg-white relative overflow-hidden flex items-center justify-center p-2 mb-4">
+                        <span class="text-[11px] text-gray-400 text-center z-0"><code>images/cert-hse.jpg</code></span>
+                        <img src="images/cert-hse.jpg" alt="HSE Certificate" onerror="this.classList.add('hidden')" class="absolute inset-0 w-full h-full object-contain p-2 z-10 group-hover:scale-105 transition">
+                    </div>
+                    <h3 class="font-bold text-sm text-gray-900">HSE Internship (SMK3)</h3>
+                    <p class="text-xs text-gray-500 mt-1">PT Primatexco Indonesia</p>
+                </div>
+
+                <!-- Cert 4 -->
+                <div class="bg-cream rounded-3xl p-4 border border-gray-200/70 hover:shadow-lg hover:border-sage-300 transition cursor-pointer group"
+                     onclick="openCertModal('Piagam Penghargaan & Training', 'Universitas Diponegoro', 'images/cert-award.jpg')">
+                    <div class="h-44 rounded-2xl bg-white relative overflow-hidden flex items-center justify-center p-2 mb-4">
+                        <span class="text-[11px] text-gray-400 text-center z-0"><code>images/cert-award.jpg</code></span>
+                        <img src="images/cert-award.jpg" alt="Award Certificate" onerror="this.classList.add('hidden')" class="absolute inset-0 w-full h-full object-contain p-2 z-10 group-hover:scale-105 transition">
+                    </div>
+                    <h3 class="font-bold text-sm text-gray-900">Piagam Penghargaan</h3>
+                    <p class="text-xs text-gray-500 mt-1">Training &amp; Recognition</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= CONTACT SECTION ================= -->
+    <section id="contact" class="pt-16 pb-10 px-4 sm:px-6 max-w-6xl mx-auto">
+        <div class="bg-forest text-white rounded-[2.5rem] sm:rounded-[3rem] p-8 sm:p-14 shadow-xl">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+
+                <!-- Kiri: Info Kontak -->
+                <div class="lg:col-span-5 text-left" data-aos="fade-right">
+                    <span class="text-xs font-bold uppercase tracking-[0.18em] text-sage-300">Get In Touch</span>
+                    <h2 class="text-3xl sm:text-4xl font-bold mt-2 mb-4 leading-snug">
+                        Let's <span class="font-serif italic font-semibold text-sage-200">Connect.</span>
+                    </h2>
+                    <p class="text-sage-100/80 text-sm leading-relaxed mb-8">
+                        Open to Environmental Engineering, HSE, and Environmental Compliance roles across the energy and industrial sectors.
+                    </p>
+
+                    <div class="space-y-4">
+                        <a href="mailto:ayuaanwar0@gmail.com" class="flex items-center gap-4 bg-white/10 hover:bg-white/15 border border-white/10 p-4 rounded-2xl transition">
+                            <div class="w-10 h-10 rounded-xl bg-sage-300 text-forest flex items-center justify-center shrink-0">
+                                <i class="far fa-envelope"></i>
+                            </div>
+                            <div class="overflow-hidden">
+                                <p class="text-[11px] uppercase tracking-wider text-sage-200/75">Email</p>
+                                <p class="text-sm font-semibold truncate">ayuaanwar0@gmail.com</p>
+                            </div>
+                        </a>
+
+                        <a href="https://www.linkedin.com/in/ayufitriyanianwar" target="_blank" class="flex items-center gap-4 bg-white/10 hover:bg-white/15 border border-white/10 p-4 rounded-2xl transition">
+                            <div class="w-10 h-10 rounded-xl bg-sage-300 text-forest flex items-center justify-center shrink-0">
+                                <i class="fab fa-linkedin-in"></i>
+                            </div>
+                            <div class="overflow-hidden">
+                                <p class="text-[11px] uppercase tracking-wider text-sage-200/75">LinkedIn</p>
+                                <p class="text-sm font-semibold truncate">linkedin.com/in/ayufitriyanianwar</p>
+                            </div>
+                        </a>
+
+                        <a href="https://wa.me/6285713693484" target="_blank" class="flex items-center gap-4 bg-white/10 hover:bg-white/15 border border-white/10 p-4 rounded-2xl transition">
+                            <div class="w-10 h-10 rounded-xl bg-sage-300 text-forest flex items-center justify-center shrink-0">
+                                <i class="fab fa-whatsapp"></i>
+                            </div>
+                            <div>
+                                <p class="text-[11px] uppercase tracking-wider text-sage-200/75">WhatsApp</p>
+                                <p class="text-sm font-semibold">+62 857-1369-3484</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Kanan: Form Kontak -->
+                <div class="lg:col-span-7 bg-white text-gray-900 rounded-3xl p-7 sm:p-8 shadow-lg" data-aos="fade-left">
+                    <form id="contactForm" action="https://formspree.io/f/GANTI_ID_FORMSPREE_AYU" method="POST" class="space-y-5 text-left">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-600 mb-1.5">Full Name</label>
+                                <input type="text" name="name" required placeholder="Enter your name"
+                                       class="w-full px-4 py-3 bg-sage-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-forest">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-600 mb-1.5">Email Address</label>
+                                <input type="email" name="email" required placeholder="name@company.com"
+                                       class="w-full px-4 py-3 bg-sage-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-forest">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-600 mb-1.5">Message</label>
+                            <textarea name="message" rows="4" required placeholder="Write a message or opportunity..."
+                                      class="w-full px-4 py-3 bg-sage-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-forest resize-none"></textarea>
+                        </div>
+                        <button id="submitBtn" type="submit" class="w-full bg-forest hover:bg-forest-dark text-white font-semibold text-sm py-3.5 rounded-xl transition flex items-center justify-center gap-2">
+                            <i class="far fa-paper-plane"></i> Send Message
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="py-8 text-center text-xs text-gray-500">
+        <p>&copy; 2026 Ayu Fitriyani Anwar • Environmental Engineering, Universitas Diponegoro</p>
+    </footer>
+
+    <!-- ================= PROJECT CASE STUDY MODAL ================= -->
+    <div id="projectModal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4">
+        <div class="absolute inset-0 bg-black/65 backdrop-blur-sm" onclick="closeProjectModal()"></div>
+        <div class="relative bg-white max-w-2xl w-full max-h-[88vh] overflow-y-auto rounded-3xl p-7 sm:p-9 shadow-2xl z-10 text-left">
+            <button onclick="closeProjectModal()" class="absolute top-5 right-5 w-9 h-9 rounded-xl bg-sage-50 hover:bg-forest hover:text-white flex items-center justify-center transition">
+                <i class="fas fa-times"></i>
+            </button>
+            <span id="pmMeta" class="inline-block bg-sage-100 text-forest text-xs font-semibold px-3 py-1 rounded-lg mb-3"></span>
+            <h3 id="pmTitle" class="text-xl sm:text-2xl font-bold text-gray-900 leading-snug mb-5"></h3>
+
+            <div class="space-y-5 text-sm text-gray-600 leading-relaxed">
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-forest mb-1.5">Project Overview</h4>
+                    <p id="pmOverview"></p>
+                </div>
+                <div>
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-forest mb-1.5">Engineering Challenges</h4>
+                    <ul id="pmChallenges" class="list-disc list-inside space-y-1.5"></ul>
+                </div>
+                <div class="bg-sage-100/80 border border-sage-200 rounded-2xl p-4">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-forest mb-1">Conclusion &amp; Impact</h4>
+                    <p id="pmResult" class="text-forest font-medium"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= CERTIFICATE MODAL (GAMBAR & PDF) ================= -->
+    <div id="certModal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4">
+        <div class="absolute inset-0 bg-black/70 backdrop-blur-sm" onclick="closeCertModal()"></div>
+        <div class="relative bg-white max-w-3xl w-full max-h-[92vh] overflow-y-auto rounded-3xl p-6 shadow-2xl z-10 text-center">
+            <button onclick="closeCertModal()" class="absolute top-4 right-4 z-20 w-8 h-8 rounded-xl bg-sage-50 hover:bg-forest hover:text-white flex items-center justify-center transition">
+                <i class="fas fa-times"></i>
+            </button>
+
+            <div class="bg-sage-50 rounded-2xl p-2 flex items-center justify-center mb-4">
+                <img id="cmImg" src="" alt="Certificate Preview" class="hidden w-full max-h-[65vh] object-contain rounded-xl">
+                <iframe id="cmPdf" src="" class="hidden w-full h-[65vh] rounded-xl border-0 bg-white"></iframe>
+            </div>
+
+            <h3 id="cmTitle" class="font-bold text-lg text-gray-900"></h3>
+            <p id="cmIssuer" class="text-xs font-semibold text-sage-500 uppercase tracking-wider mt-1"></p>
+            <a id="cmPdfLink" href="#" target="_blank" class="hidden items-center justify-center gap-1.5 mt-4 bg-forest hover:bg-forest-dark text-white text-xs font-semibold px-4 py-2 rounded-xl transition">
+                <i class="fas fa-external-link-alt text-[11px]"></i> Buka PDF Penuh / Download
+            </a>
+        </div>
+    </div>
+
+    <!-- ================= PORTFOLIO LIGHTBOX MODAL (GAMBAR, PDF & LIVE DEMO) ================= -->
+    <div id="portfolioModal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4">
+        <div class="absolute inset-0 bg-black/75 backdrop-blur-sm" onclick="closePortfolioModal()"></div>
+        <div class="relative bg-white max-w-4xl w-full max-h-[92vh] overflow-y-auto rounded-3xl p-5 sm:p-7 shadow-2xl z-10 text-left">
+            <button onclick="closePortfolioModal()" class="absolute top-4 right-4 z-20 w-9 h-9 rounded-xl bg-sage-50 hover:bg-forest hover:text-white flex items-center justify-center transition">
+                <i class="fas fa-times"></i>
+            </button>
+
+            <!-- Preview Container -->
+            <div class="bg-sage-50 rounded-2xl p-3 flex items-center justify-center mb-5">
+                <img id="pfmImg" src="" alt="Portfolio Preview" class="hidden w-full max-h-[65vh] object-contain rounded-xl">
+                <iframe id="pfmPdf" src="" class="hidden w-full h-[65vh] rounded-xl border-0 bg-white"></iframe>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-2">
+                <span id="pfmTag" class="inline-block bg-sage-100 text-forest text-xs font-semibold px-3 py-1 rounded-lg"></span>
+                <div class="flex items-center gap-3">
+                    <a id="pfmPdfLink" href="#" target="_blank" class="hidden items-center gap-1.5 text-xs font-semibold text-forest hover:underline">
+                        <i class="fas fa-file-pdf"></i> Buka PDF Penuh
+                    </a>
+                    <a id="pfmDemoLink" href="#" target="_blank" class="hidden items-center gap-1.5 bg-forest hover:bg-forest-dark text-white text-xs font-semibold px-4 py-2 rounded-xl transition">
+                        <i class="fas fa-external-link-alt text-[11px]"></i> Live Demo
+                    </a>
+                </div>
+            </div>
+
+            <h3 id="pfmTitle" class="text-xl font-bold text-gray-900"></h3>
+            <p id="pfmDesc" class="text-sm text-gray-600 mt-1.5 leading-relaxed"></p>
+        </div>
+    </div>
+
+    <!-- ================= SCRIPTS ================= -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 850, once: true, offset: 80 });
+
+        // Mobile Menu
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+            menu.classList.toggle('flex');
+        }
+        document.getElementById('mobileMenuBtn').addEventListener('click', toggleMobileMenu);
+
+        // ScrollSpy
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-link');
+        window.addEventListener('scroll', () => {
+            let current = 'home';
+            sections.forEach(section => {
+                if (window.scrollY >= section.offsetTop - 220) {
+                    current = section.getAttribute('id');
+                }
+            });
+            navLinks.forEach(link => {
+                link.classList.remove('text-forest', 'font-semibold');
+                link.classList.add('text-gray-500');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('text-forest', 'font-semibold');
+                    link.classList.remove('text-gray-500');
+                }
+            });
+        });
+
+        // Project Category Tabs
+        function switchProjectTab(tab) {
+            const envBox = document.getElementById('envProjects');
+            const techBox = document.getElementById('techProjects');
+            const tabEnv = document.getElementById('tabEnv');
+            const tabTech = document.getElementById('tabTech');
+
+            if (tab === 'env') {
+                envBox.classList.remove('hidden');
+                envBox.classList.add('grid');
+                techBox.classList.add('hidden');
+                techBox.classList.remove('grid');
+                tabEnv.className = 'px-5 py-2 rounded-xl text-xs font-semibold bg-forest text-white transition';
+                tabTech.className = 'px-5 py-2 rounded-xl text-xs font-semibold text-gray-600 hover:text-forest transition';
+            } else {
+                techBox.classList.remove('hidden');
+                techBox.classList.add('grid');
+                envBox.classList.add('hidden');
+                envBox.classList.remove('grid');
+                tabTech.className = 'px-5 py-2 rounded-xl text-xs font-semibold bg-forest text-white transition';
+                tabEnv.className = 'px-5 py-2 rounded-xl text-xs font-semibold text-gray-600 hover:text-forest transition';
+            }
+            AOS.refresh();
+        }
+
+        // Experience Accordion
+        function toggleAccordion(el) {
+            const isActive = el.classList.contains('active');
+            document.querySelectorAll('.accordion-item').forEach(i => i.classList.remove('active'));
+            if (!isActive) el.classList.add('active');
+        }
+
+        // Project Case Study Data & Modal
+        const projectDetails = {
+            drainage: {
+                meta: 'Final Project (with Diah Rengganis) • Tools: QGIS, AutoCAD',
+                title: 'Evaluation of the Drainage System for the Kali Gajah Putih Subsystem in Surakarta',
+                overview: 'Evaluated the hydraulic capacity of the existing drainage network in the Kali Gajah Putih Sub-System, Surakarta City, to identify flood-prone zones driven by surface runoff and formulate technical mitigation alongside optimal channel redesigns.',
+                challenges: [
+                    'Analyzing historical rainfall data to determine design flood discharge using hydrological methods.',
+                    'Evaluating hydraulic capacity of existing channels against surface runoff fluctuations to pinpoint bottlenecks and overflow points.',
+                    'Formulating an efficient channel redesign solution considering the spatial land constraints of Surakarta City.'
+                ],
+                result: 'Integrating Sustainable Urban Drainage Systems (SUDS) and channel redesign reduced surface runoff by 74% and flooding by 81% in the Kali Gajah Putih Sub-System.'
+            },
+            bsf: {
+                meta: 'Environmental Engineering Project Assistant • Tools: R • Official HaKI',
+                title: 'The Effect of Different Types of Starter on Growth and Nutritional Content of BSF Maggots',
+                overview: 'Experimental research evaluating fermentation starters (such as EM4 in organic waste) on daily growth parameters (weight and length) and nutritional output of Black Soldier Fly (BSF) maggots, resulting in an official Intellectual Property (HaKI) and publication.',
+                challenges: [
+                    'Maintaining optimal environmental conditions and Kasgot (maggot residue) pH in the greenhouse from egg to prepupal stage.',
+                    'Formulating precise ratios of organic waste and fermentation starter to optimize daily maggot growth and nutritional yield.',
+                    'Ensuring accurate, consistent daily measurements of maggot dimensions across a multi-month observation period.'
+                ],
+                result: 'Statistical evaluation showed that applying different starters in mixed organic waste does not significantly alter the final weight and length of BSF larvae.'
+            }
+        };
+
+        function openProjectModal(key) {
+            const data = projectDetails[key];
+            document.getElementById('pmMeta').textContent = data.meta;
+            document.getElementById('pmTitle').textContent = data.title;
+            document.getElementById('pmOverview').textContent = data.overview;
+            document.getElementById('pmResult').textContent = data.result;
+            const list = document.getElementById('pmChallenges');
+            list.innerHTML = '';
+            data.challenges.forEach(item => {
+                const li = document.createElement('li');
+                li.textContent = item;
+                list.appendChild(li);
+            });
+            document.getElementById('projectModal').classList.replace('hidden', 'flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeProjectModal() {
+            document.getElementById('projectModal').classList.replace('flex', 'hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Portfolio Category Filter
+        function filterPortfolio(category, btnEl) {
+            document.querySelectorAll('.pf-btn').forEach(btn => {
+                btn.className = 'pf-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white border border-gray-200 text-gray-600 hover:border-forest hover:text-forest transition';
+            });
+            btnEl.className = 'pf-btn px-4 py-2 rounded-xl text-xs font-semibold bg-forest text-white transition';
+
+            document.querySelectorAll('.pf-item').forEach(item => {
+                if (category === 'all' || item.dataset.category === category) {
+                    item.classList.remove('hidden');
+                } else {
+                    item.classList.add('hidden');
+                }
+            });
+            AOS.refresh();
+        }
+
+        // Portfolio Lightbox Modal (Otomatis deteksi Gambar, PDF, & Link Live Demo)
+        function openPortfolioModal(title, tag, desc, fileSrc, demoUrl = '') {
+            document.getElementById('pfmTitle').textContent = title;
+            document.getElementById('pfmTag').textContent = tag;
+            document.getElementById('pfmDesc').textContent = desc;
+
+            const imgEl = document.getElementById('pfmImg');
+            const pdfEl = document.getElementById('pfmPdf');
+            const pdfLink = document.getElementById('pfmPdfLink');
+            const demoLink = document.getElementById('pfmDemoLink');
+
+            if (fileSrc.toLowerCase().endsWith('.pdf')) {
+                imgEl.classList.add('hidden');
+                pdfEl.src = fileSrc;
+                pdfEl.classList.remove('hidden');
+                pdfLink.href = fileSrc;
+                pdfLink.classList.remove('hidden');
+                pdfLink.classList.add('inline-flex');
+            } else {
+                pdfEl.classList.add('hidden');
+                pdfEl.src = '';
+                pdfLink.classList.add('hidden');
+                pdfLink.classList.remove('inline-flex');
+                imgEl.src = fileSrc;
+                imgEl.classList.remove('hidden');
+            }
+
+            if (demoUrl) {
+                demoLink.href = demoUrl;
+                demoLink.classList.remove('hidden');
+                demoLink.classList.add('inline-flex');
+            } else {
+                demoLink.classList.add('hidden');
+                demoLink.classList.remove('inline-flex');
+                demoLink.href = '#';
+            }
+
+            document.getElementById('portfolioModal').classList.replace('hidden', 'flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closePortfolioModal() {
+            document.getElementById('portfolioModal').classList.replace('flex', 'hidden');
+            document.getElementById('pfmPdf').src = '';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Certificate Modal (Otomatis deteksi Gambar atau PDF)
+        function openCertModal(title, issuer, fileSrc) {
+            document.getElementById('cmTitle').textContent = title;
+            document.getElementById('cmIssuer').textContent = issuer;
+
+            const imgEl = document.getElementById('cmImg');
+            const pdfEl = document.getElementById('cmPdf');
+            const pdfLink = document.getElementById('cmPdfLink');
+
+            if (fileSrc.toLowerCase().endsWith('.pdf')) {
+                imgEl.classList.add('hidden');
+                imgEl.src = '';
+                pdfEl.src = fileSrc;
+                pdfEl.classList.remove('hidden');
+                pdfLink.href = fileSrc;
+                pdfLink.classList.remove('hidden');
+                pdfLink.classList.add('inline-flex');
+            } else {
+                pdfEl.classList.add('hidden');
+                pdfEl.src = '';
+                pdfLink.classList.add('hidden');
+                pdfLink.classList.remove('inline-flex');
+                imgEl.src = fileSrc;
+                imgEl.classList.remove('hidden');
+            }
+
+            document.getElementById('certModal').classList.replace('hidden', 'flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeCertModal() {
+            document.getElementById('certModal').classList.replace('flex', 'hidden');
+            document.getElementById('cmPdf').src = '';
+            document.body.style.overflow = 'auto';
+        }
+
+        // Tutup semua modal dengan tombol Escape
+        document.addEventListener('keydown', e => {
+            if (e.key === 'Escape') {
+                closeProjectModal();
+                closePortfolioModal();
+                closeCertModal();
+            }
+        });
+
+        // Formspree Loading State
+        const contactForm = document.getElementById('contactForm');
+        const submitBtn = document.getElementById('submitBtn');
+        if (contactForm && submitBtn) {
+            contactForm.addEventListener('submit', () => {
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+                submitBtn.disabled = true;
+                submitBtn.classList.add('opacity-70', 'cursor-not-allowed');
+            });
+        }
+    </script>
+</body>
+</html>
