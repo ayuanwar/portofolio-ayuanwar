@@ -61,7 +61,7 @@
             opacity: 0;
         }
         .accordion-item.active .accordion-content {
-            max-height: 360px;
+            max-height: 640px;
             opacity: 1;
         }
         .accordion-item.active {
@@ -522,7 +522,7 @@
                 <!-- Filter Buttons -->
                 <div class="flex flex-wrap gap-2 self-start" id="portfolioFilters">
                     <button onclick="filterPortfolio('all', this)" class="pf-btn px-4 py-2 rounded-xl text-xs font-semibold bg-forest text-white transition">
-                        All (10)
+                        All (7)
                     </button>
                     <button onclick="filterPortfolio('engineering', this)" class="pf-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white border border-gray-200 text-gray-600 hover:border-forest hover:text-forest transition">
                         GIS &amp; CAD (3)
@@ -531,7 +531,7 @@
                         Web UI (3)
                     </button>
                     <button onclick="filterPortfolio('design', this)" class="pf-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white border border-gray-200 text-gray-600 hover:border-forest hover:text-forest transition">
-                        Design &amp; Campaigns (4)
+                        Social Media &amp; Design (1)
                     </button>
                 </div>
             </div>
@@ -582,7 +582,6 @@
                      data-category="engineering"
                      onclick="openPortfolioModal('EPA SWMM Drainage Network Modeling', 'GIS & CAD • EPA SWMM', 'Hydrological & hydraulic simulation model mapping subcatchments, junctions, conduits, and surface runoff behavior.', 'swmm-all')">
                     <div data-gallery-preview="swmm-all" class="relative bg-sage-50 h-56 shrink-0 overflow-hidden flex items-center justify-center">
-                        <span class="pf-fallback hidden text-[11px] text-gray-400 p-4 text-center z-0"><code>assets/swmm/</code></span>
                         <span data-gallery-count="swmm-all" class="absolute top-3 left-3 z-20 bg-forest/90 text-white text-[10px] font-bold px-2.5 py-1 rounded-md shadow-sm">
                             <i class="far fa-images mr-1"></i> Foto
                         </span>
@@ -662,67 +661,22 @@
                     </div>
                 </div>
 
-                <!-- 7. Poster Open Donasi Enviro Charity -->
+                <!-- 7. KHUSUS SOCIAL MEDIA & CAMPAIGN DESIGN (Semua file di assets/PDD) -->
                 <div class="pf-item flex flex-col h-full bg-white rounded-2xl border border-gray-200/80 overflow-hidden group cursor-pointer hover:shadow-xl hover:border-sage-300 transition"
                      data-category="design"
-                     onclick="openPortfolioModal('Open Donasi — Enviro Charity Poster', 'Design & Campaign • HMTL UNDIP', 'Campaign poster for Enviro Charity clothing and fundraising drive supporting Komunitas Rumpin Bangjo Semarang.', 'assets/PDD/Poster Donasi.png')">
-                    <div class="relative bg-sage-50 h-56 shrink-0 overflow-hidden flex items-center justify-center">
-                        <img src="assets/PDD/Poster Donasi.png" alt="Open Donasi Enviro Charity Poster" onload="if(this.previousElementSibling) this.previousElementSibling.classList.add('hidden')" onerror="this.classList.add('hidden')" class="absolute inset-0 z-10 w-full h-full object-contain p-2 group-hover:scale-[1.03] transition duration-500">
+                     onclick="openPortfolioModal('Social Media & Campaign Design — HMTL UNDIP', 'Social Media & Design • HMTL UNDIP', 'Collection of social media feeds and campaign posters designed for Enviro Mengajar x Enviro Charity initiatives at HMTL Universitas Diponegoro.', 'social-media-all')">
+                    <div data-gallery-preview="social-media-all" class="relative bg-sage-50 h-56 shrink-0 overflow-hidden flex items-center justify-center">
+                        <span class="pf-fallback hidden text-[11px] text-gray-400 p-4 text-center z-0"><code>assets/PDD/</code></span>
+                        <span data-gallery-count="social-media-all" class="absolute top-3 left-3 z-20 bg-forest/90 text-white text-[10px] font-bold px-2.5 py-1 rounded-md shadow-sm">
+                            <i class="far fa-images mr-1"></i> Foto
+                        </span>
                         <span class="absolute top-3 right-3 z-20 w-8 h-8 rounded-lg bg-white/90 text-forest flex items-center justify-center opacity-0 group-hover:opacity-100 transition shadow">
                             <i class="fas fa-expand-alt text-xs"></i>
                         </span>
                     </div>
                     <div class="p-4 text-left flex-1 flex flex-col justify-center">
-                        <span class="text-[10px] font-bold uppercase tracking-wider text-sage-500">Campaign Poster</span>
-                        <h3 class="font-bold text-sm text-gray-900 mt-0.5 line-clamp-2">Open Donasi — Enviro Charity</h3>
-                    </div>
-                </div>
-
-                <!-- 8. Design: Open Recruitment Envolunteer -->
-                <div class="pf-item flex flex-col h-full bg-white rounded-2xl border border-gray-200/80 overflow-hidden group cursor-pointer hover:shadow-xl hover:border-sage-300 transition"
-                     data-category="design"
-                     onclick="openPortfolioModal('Open Recruitment Envolunteer 2024', 'Design & Campaign • HMTL UNDIP', 'Social media publication design for Enviro Mengajar x Enviro Charity volunteer recruitment.', 'assets/PDD/COVER.jpg')">
-                    <div class="relative bg-sage-50 h-56 shrink-0 overflow-hidden flex items-center justify-center">
-                        <img src="assets/PDD/COVER.jpg" alt="Open Recruitment Envolunteer" onload="if(this.previousElementSibling) this.previousElementSibling.classList.add('hidden')" onerror="this.classList.add('hidden')" class="absolute inset-0 z-10 w-full h-full object-contain p-2 group-hover:scale-[1.03] transition duration-500">
-                        <span class="absolute top-3 right-3 z-20 w-8 h-8 rounded-lg bg-white/90 text-forest flex items-center justify-center opacity-0 group-hover:opacity-100 transition shadow">
-                            <i class="fas fa-expand-alt text-xs"></i>
-                        </span>
-                    </div>
-                    <div class="p-4 text-left flex-1 flex flex-col justify-center">
-                        <span class="text-[10px] font-bold uppercase tracking-wider text-sage-500">Social Media Feed</span>
-                        <h3 class="font-bold text-sm text-gray-900 mt-0.5 line-clamp-2">Open Recruitment Envolunteer</h3>
-                    </div>
-                </div>
-
-                <!-- 9. Design: Timeline Envolunteer -->
-                <div class="pf-item flex flex-col h-full bg-white rounded-2xl border border-gray-200/80 overflow-hidden group cursor-pointer hover:shadow-xl hover:border-sage-300 transition"
-                     data-category="design"
-                     onclick="openPortfolioModal('Envolunteer 2024 Recruitment Timeline', 'Design & Campaign • HMTL UNDIP', 'Informational timeline graphic outlining open recruitment, closing, announcement, and first gathering dates.', 'assets/PDD/2 (1).jpg')">
-                    <div class="relative bg-sage-50 h-56 shrink-0 overflow-hidden flex items-center justify-center">
-                        <img src="assets/PDD/2 (1).jpg" alt="Timeline Envolunteer" onload="if(this.previousElementSibling) this.previousElementSibling.classList.add('hidden')" onerror="this.classList.add('hidden')" class="absolute inset-0 z-10 w-full h-full object-contain p-2 group-hover:scale-[1.03] transition duration-500">
-                        <span class="absolute top-3 right-3 z-20 w-8 h-8 rounded-lg bg-white/90 text-forest flex items-center justify-center opacity-0 group-hover:opacity-100 transition shadow">
-                            <i class="fas fa-expand-alt text-xs"></i>
-                        </span>
-                    </div>
-                    <div class="p-4 text-left flex-1 flex flex-col justify-center">
-                        <span class="text-[10px] font-bold uppercase tracking-wider text-sage-500">Social Media Feed</span>
-                        <h3 class="font-bold text-sm text-gray-900 mt-0.5 line-clamp-2">Timeline — Envolunteer 2024</h3>
-                    </div>
-                </div>
-
-                <!-- 10. Design: Closed Recruitment Envolunteer -->
-                <div class="pf-item flex flex-col h-full bg-white rounded-2xl border border-gray-200/80 overflow-hidden group cursor-pointer hover:shadow-xl hover:border-sage-300 transition"
-                     data-category="design"
-                     onclick="openPortfolioModal('Closed Recruitment Envolunteer 2024', 'Design & Campaign • HMTL UNDIP', 'Closing announcement graphic for Enviro Mengajar x Enviro Charity volunteer recruitment.', 'assets/PDD/CLOSE REC DIMAS.jpg')">
-                    <div class="relative bg-sage-50 h-56 shrink-0 overflow-hidden flex items-center justify-center">
-                        <img src="assets/PDD/CLOSE REC DIMAS.jpg" alt="Closed Recruitment Envolunteer" onload="if(this.previousElementSibling) this.previousElementSibling.classList.add('hidden')" onerror="this.classList.add('hidden')" class="absolute inset-0 z-10 w-full h-full object-contain p-2 group-hover:scale-[1.03] transition duration-500">
-                        <span class="absolute top-3 right-3 z-20 w-8 h-8 rounded-lg bg-white/90 text-forest flex items-center justify-center opacity-0 group-hover:opacity-100 transition shadow">
-                            <i class="fas fa-expand-alt text-xs"></i>
-                        </span>
-                    </div>
-                    <div class="p-4 text-left flex-1 flex flex-col justify-center">
-                        <span class="text-[10px] font-bold uppercase tracking-wider text-sage-500">Social Media Feed</span>
-                        <h3 class="font-bold text-sm text-gray-900 mt-0.5 line-clamp-2">Closed Recruitment Envolunteer</h3>
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-sage-500">Social Media &amp; Design</span>
+                        <h3 class="font-bold text-sm text-gray-900 mt-0.5 line-clamp-2">Social Media &amp; Campaign Design — HMTL UNDIP</h3>
                     </div>
                 </div>
 
@@ -730,11 +684,11 @@
         </div>
     </section>
 
-    <!-- ================= EXPERIENCE SECTION (ASYMMETRIC 2-COLUMN ACCORDION) ================= -->
+    <!-- ================= EXPERIENCE SECTION (ASYMMETRIC 2-COLUMN ACCORDION + INTERACTIVE PHOTO SHOWCASE) ================= -->
     <section id="experience" class="py-24 max-w-6xl mx-auto px-6">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
 
-            <!-- Kolom Kiri (Sticky Intro) -->
+            <!-- Kolom Kiri (Sticky Intro + Kartu Foto Dinamis di Desktop) -->
             <div class="lg:col-span-4 text-left lg:sticky lg:top-28" data-aos="fade-right">
                 <span class="text-xs font-bold uppercase tracking-[0.18em] text-sage-500">Track Record</span>
                 <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mt-2 mb-4 leading-snug">
@@ -749,13 +703,52 @@
                         Environmental Permitting, AMDAL Compliance &amp; Industrial OHS (SMK3).
                     </p>
                 </div>
+
+                <!-- Dynamic Activity Photo Card (Tampil di Desktop, ikut berganti sesuai bar Experience yang diklik) -->
+                <div id="expShowcaseCard" class="hidden lg:block mt-5 bg-white border border-gray-200/90 rounded-3xl p-4 shadow-sm transition-all duration-300">
+                    <div class="flex items-center justify-between mb-2.5 px-1">
+                        <span class="text-[10px] font-bold uppercase tracking-wider text-sage-500 flex items-center gap-1.5">
+                            <i class="fas fa-camera"></i> Activity Documentation
+                        </span>
+                        <span id="expPhotoCounter" class="hidden text-[10px] font-bold bg-sage-100 text-forest px-2 py-0.5 rounded-md">1 / 2</span>
+                    </div>
+
+                    <div onclick="openActiveExpLightbox()" class="relative h-52 rounded-2xl bg-sage-50 border border-sage-200/60 overflow-hidden cursor-pointer group flex items-center justify-center">
+                        <img id="expShowcaseImg" src="" alt="Activity Documentation" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <div id="expShowcaseFallback" class="hidden flex-col items-center justify-center text-center p-4 text-forest/60 text-xs">
+                            <i class="far fa-images text-2xl mb-1.5 opacity-50"></i>
+                            <p class="font-semibold text-forest">Sisipkan foto kegiatan</p>
+                            <code id="expShowcasePath" class="mt-1 bg-white px-2 py-0.5 rounded text-[10px] border border-sage-200 break-all"></code>
+                        </div>
+
+                        <!-- Prev / Next Arrows (Otomatis muncul jika kegiatan punya > 1 foto) -->
+                        <button id="expPrevBtn" type="button" onclick="event.stopPropagation(); prevExpPhoto();" aria-label="Previous activity photo"
+                                class="hidden absolute left-2.5 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-white/90 hover:bg-forest text-forest hover:text-white shadow items-center justify-center transition">
+                            <i class="fas fa-chevron-left text-[10px]"></i>
+                        </button>
+                        <button id="expNextBtn" type="button" onclick="event.stopPropagation(); nextExpPhoto();" aria-label="Next activity photo"
+                                class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-white/90 hover:bg-forest text-forest hover:text-white shadow items-center justify-center transition">
+                            <i class="fas fa-chevron-right text-[10px]"></i>
+                        </button>
+
+                        <!-- Zoom Badge -->
+                        <span class="absolute bottom-2.5 right-2.5 z-20 bg-black/50 backdrop-blur-sm text-white text-[10px] font-medium px-2.5 py-1 rounded-lg opacity-0 group-hover:opacity-100 transition pointer-events-none">
+                            <i class="fas fa-expand-alt mr-1"></i> Zoom
+                        </span>
+                    </div>
+
+                    <div class="flex items-center justify-between gap-2 mt-2.5 px-1">
+                        <p id="expShowcaseCaption" class="text-xs text-gray-600 font-medium line-clamp-1"></p>
+                        <div id="expShowcaseDots" class="flex items-center gap-1 shrink-0"></div>
+                    </div>
+                </div>
             </div>
 
-            <!-- Kolom Kanan (Accordion Bars + Tombol Bukti PDF) -->
+            <!-- Kolom Kanan (Accordion Bars + Mobile Photo Strip + Tombol Bukti PDF/Foto) -->
             <div class="lg:col-span-8 space-y-3.5 text-left" data-aos="fade-left">
 
                 <!-- 1. PT Primatexco Indonesia -->
-                <div class="accordion-item active bg-white border border-gray-200 rounded-2xl px-6 py-5 cursor-pointer transition duration-300" onclick="toggleAccordion(this)">
+                <div class="accordion-item active bg-white border border-gray-200 rounded-2xl px-6 py-5 cursor-pointer transition duration-300" data-exp="primatexco" onclick="toggleAccordion(this)">
                     <div class="flex items-center justify-between gap-4">
                         <div>
                             <p class="text-xs font-semibold text-sage-500">Jan 2025 – Feb 2025 • Manufacturing HSE</p>
@@ -769,9 +762,10 @@
                         <p class="text-sm text-gray-700 pt-3.5 leading-relaxed">
                             Evaluated Occupational Health and Safety Management System (<strong>SMK3</strong>) implementation and conducted field safety inspections within a manufacturing environment.
                         </p>
+                        <div class="exp-mobile-strip lg:hidden pt-3.5"></div>
                         <div class="pt-4">
                             <button type="button"
-                                    onclick="event.stopPropagation(); openCertModal('HSE Internship Certificate', 'PT Primatexco Indonesia', 'assets/SERTIFikat/hse-primatexco.pdf')"
+                                    onclick="event.stopPropagation(); openCertModal('HSE Internship Certificate', 'PT Primatexco Indonesia', 'assets/KP PRIMATEX/Bukti KP_Ayu Fitriyani Anwar.pdf')"
                                     class="inline-flex items-center gap-2 bg-white hover:bg-forest text-forest hover:text-white border border-forest/20 text-xs font-semibold px-4 py-2 rounded-xl transition shadow-sm">
                                 <i class="far fa-file-pdf"></i> View Certificate / Proof
                             </button>
@@ -780,7 +774,7 @@
                 </div>
 
                 <!-- 2. DLHK Central Java -->
-                <div class="accordion-item bg-white border border-gray-200 rounded-2xl px-6 py-5 cursor-pointer transition duration-300" onclick="toggleAccordion(this)">
+                <div class="accordion-item bg-white border border-gray-200 rounded-2xl px-6 py-5 cursor-pointer transition duration-300" data-exp="dlhk" onclick="toggleAccordion(this)">
                     <div class="flex items-center justify-between gap-4">
                         <div>
                             <p class="text-xs font-semibold text-gray-400">Provincial Environmental Agency</p>
@@ -794,6 +788,7 @@
                         <p class="text-sm text-gray-700 pt-3.5 leading-relaxed">
                             Assisted with environmental document compliance verification and participated in document evaluations against applicable environmental regulations.
                         </p>
+                        <div class="exp-mobile-strip lg:hidden pt-3.5"></div>
                         <div class="pt-4">
                             <button type="button"
                                     onclick="event.stopPropagation(); openCertModal('Environmental Compliance Support', 'DLHK Central Java', 'assets/SERTIFikat/Surat Keterangan Magang DLHK Jawa Tengah_Ayu Fitriyani Anwar.pdf')"
@@ -805,7 +800,7 @@
                 </div>
 
                 <!-- 3. PT Krida Karya Advisory -->
-                <div class="accordion-item bg-white border border-gray-200 rounded-2xl px-6 py-5 cursor-pointer transition duration-300" onclick="toggleAccordion(this)">
+                <div class="accordion-item bg-white border border-gray-200 rounded-2xl px-6 py-5 cursor-pointer transition duration-300" data-exp="ehra" onclick="toggleAccordion(this)">
                     <div class="flex items-center justify-between gap-4">
                         <div>
                             <p class="text-xs font-semibold text-gray-400">Field Assessment • Semarang City</p>
@@ -819,6 +814,7 @@
                         <p class="text-sm text-gray-700 pt-3.5 leading-relaxed">
                             Collected primary household sanitation and environmental health data through structured interviews across Semarang City to support the Environmental Health Risk Assessment (<strong>EHRA</strong>) document.
                         </p>
+                        <div class="exp-mobile-strip lg:hidden pt-3.5"></div>
                         <div class="pt-4">
                             <button type="button"
                                     onclick="event.stopPropagation(); openCertModal('EHRA Field Surveyor', 'PT Krida Karya Advisory', 'assets/SERTIFikat/Surat Tugas Enumerator_Ayu Fitriyani Anwar.pdf')"
@@ -830,7 +826,7 @@
                 </div>
 
                 <!-- 4. Mentor Drainase -->
-                <div class="accordion-item bg-white border border-gray-200 rounded-2xl px-6 py-5 cursor-pointer transition duration-300" onclick="toggleAccordion(this)">
+                <div class="accordion-item bg-white border border-gray-200 rounded-2xl px-6 py-5 cursor-pointer transition duration-300" data-exp="mentor" onclick="toggleAccordion(this)">
                     <div class="flex items-center justify-between gap-4">
                         <div>
                             <p class="text-xs font-semibold text-gray-400">Technical Mentoring</p>
@@ -844,9 +840,10 @@
                         <p class="text-sm text-gray-700 pt-3.5 leading-relaxed">
                             Mentored 10 students in hydrological rainfall analysis, flood discharge calculations, and urban drainage design using <strong>SWMM</strong>, <strong>AutoCAD</strong>, and <strong>QGIS</strong>.
                         </p>
+                        <div class="exp-mobile-strip lg:hidden pt-3.5"></div>
                         <div class="pt-4">
                             <button type="button"
-                                    onclick="event.stopPropagation(); openCertModal('Drainage Course Mentor Certificate', 'Environmental Drainage Courses', 'assets/SERTIFikat/mentor-drainase.pdf')"
+                                    onclick="event.stopPropagation(); openCertModal('Drainage Course Mentor', 'Environmental Drainage Courses', 'assets/ASISTEN DRAINASE/Screenshot 2026-11-28 211803.png')"
                                     class="inline-flex items-center gap-2 bg-white hover:bg-forest text-forest hover:text-white border border-forest/20 text-xs font-semibold px-4 py-2 rounded-xl transition shadow-sm">
                                 <i class="far fa-file-pdf"></i> View Certificate / Proof
                             </button>
@@ -855,7 +852,7 @@
                 </div>
 
                 <!-- 5. HMTL UNDIP -->
-                <div class="accordion-item bg-white border border-gray-200 rounded-2xl px-6 py-5 cursor-pointer transition duration-300" onclick="toggleAccordion(this)">
+                <div class="accordion-item bg-white border border-gray-200 rounded-2xl px-6 py-5 cursor-pointer transition duration-300" data-exp="hmtl" onclick="toggleAccordion(this)">
                     <div class="flex items-center justify-between gap-4">
                         <div>
                             <p class="text-xs font-semibold text-gray-400">Student Organization • UNDIP</p>
@@ -869,11 +866,17 @@
                         <p class="text-sm text-gray-700 pt-3.5 leading-relaxed">
                             Led social and community initiatives as <strong>Project Lead for Enviro Charity</strong> and <strong>Deputy Coordinator for Enbloodies</strong>.
                         </p>
-                        <div class="pt-4">
+                        <div class="exp-mobile-strip lg:hidden pt-3.5"></div>
+                        <div class="pt-4 flex flex-wrap gap-2.5">
                             <button type="button"
-                                    onclick="event.stopPropagation(); openCertModal('Organization Leadership Certificate', 'HMTL Universitas Diponegoro', 'assets/SERTIFikat/hmtl-undip.pdf')"
+                                    onclick="event.stopPropagation(); openCertModal('Organization Leadership Certificate (1)', 'HMTL Universitas Diponegoro', 'assets/SERTIFikat/sertif-hmtl.jpeg')"
                                     class="inline-flex items-center gap-2 bg-white hover:bg-forest text-forest hover:text-white border border-forest/20 text-xs font-semibold px-4 py-2 rounded-xl transition shadow-sm">
-                                <i class="far fa-file-pdf"></i> View Certificate / Proof
+                                <i class="far fa-image"></i> View Certificate 1
+                            </button>
+                            <button type="button"
+                                    onclick="event.stopPropagation(); openCertModal('Organization Leadership Certificate (2)', 'HMTL Universitas Diponegoro', 'assets/SERTIFikat/sertif-hmtl1.jpeg')"
+                                    class="inline-flex items-center gap-2 bg-white hover:bg-forest text-forest hover:text-white border border-forest/20 text-xs font-semibold px-4 py-2 rounded-xl transition shadow-sm">
+                                <i class="far fa-image"></i> View Certificate 2
                             </button>
                         </div>
                     </div>
@@ -894,18 +897,23 @@
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-left" data-aos="fade-up">
-                <!-- Cert 1 (Ganti ke iframe jika file berupa PDF) -->
+                <!-- Cert 1 (FORMAT PDF) -->
                 <div class="bg-cream rounded-3xl p-4 border border-gray-200/70 hover:shadow-lg hover:border-sage-300 transition cursor-pointer group"
-                     onclick="openCertModal('Official HaKI — BSF Bioconversion', 'Intellectual Property Recognition', 'images/cert-haki.jpg')">
-                    <div class="h-44 rounded-2xl bg-white relative overflow-hidden flex items-center justify-center p-2 mb-4">
-                        <span class="text-[11px] text-gray-400 text-center z-0"><code>images/cert-haki.jpg</code></span>
-                        <img src="images/cert-haki.jpg" alt="HaKI Certificate" onload="if(this.previousElementSibling) this.previousElementSibling.classList.add('hidden')" onerror="this.classList.add('hidden')" class="absolute inset-0 w-full h-full object-contain p-2 z-10 group-hover:scale-105 transition">
+                     onclick="openCertModal('Official HaKI — BSF Bioconversion', 'Intellectual Property Recognition', 'assets/BSF/Sertifikat HaKi_Ayu Fitriyani Anwar.pdf')">
+                    <div class="h-44 rounded-2xl bg-white relative overflow-hidden flex items-center justify-center mb-4">
+                        <iframe src="assets/BSF/Sertifikat HaKi_Ayu Fitriyani Anwar.pdf#toolbar=0&navpanes=0&scrollbar=0&view=Fit"
+                                scrolling="no"
+                                class="absolute inset-0 z-10 w-full h-full border-0 pointer-events-none bg-white">
+                        </iframe>
+                        <span class="absolute top-2.5 left-2.5 z-20 bg-forest/90 text-white text-[10px] font-bold px-2 py-0.5 rounded-md shadow-sm">
+                            <i class="far fa-file-pdf mr-1"></i> PDF
+                        </span>
                     </div>
                     <h3 class="font-bold text-sm text-gray-900">Official HaKI — BSF</h3>
                     <p class="text-xs text-gray-500 mt-1">Research &amp; Publication</p>
                 </div>
 
-                <!-- Cert 2 (FORMAT PDF) -->
+                <!-- Cert 2 -->
                 <div class="bg-cream rounded-3xl p-4 border border-gray-200/70 hover:shadow-lg hover:border-sage-300 transition cursor-pointer group"
                      onclick="openCertModal('Web Programming with AI (112 Hours)', 'BBPVP Semarang & Plan Indonesia', 'assets/SERTIFikat/Sertifikat Future Innovators Bootcamp_Ayu Fitriyani Anwar.pdf')">
                     <div class="h-44 rounded-2xl bg-white relative overflow-hidden flex items-center justify-center mb-4">
@@ -921,27 +929,70 @@
                     <p class="text-xs text-gray-500 mt-1">BBPVP Semarang &amp; Plan ID</p>
                 </div>
 
-                <!-- Cert 3 -->
+               <!-- Cert 3 -->
                 <div class="bg-cream rounded-3xl p-4 border border-gray-200/70 hover:shadow-lg hover:border-sage-300 transition cursor-pointer group"
-                     onclick="openCertModal('HSE Internship Certificate', 'PT Primatexco Indonesia', 'images/cert-hse.jpg')">
-                    <div class="h-44 rounded-2xl bg-white relative overflow-hidden flex items-center justify-center p-2 mb-4">
-                        <span class="text-[11px] text-gray-400 text-center z-0"><code>images/cert-hse.jpg</code></span>
-                        <img src="images/cert-hse.jpg" alt="HSE Certificate" onload="if(this.previousElementSibling) this.previousElementSibling.classList.add('hidden')" onerror="this.classList.add('hidden')" class="absolute inset-0 w-full h-full object-contain p-2 z-10 group-hover:scale-105 transition">
+                     onclick="openCertModal('HSE Internship Certificate', 'PT Primatexco Indonesia', 'assets/KP PRIMATEX/Bukti KP_Ayu Fitriyani Anwar.pdf')">
+                    <div class="h-44 rounded-2xl bg-white relative overflow-hidden flex items-center justify-center mb-4">
+                        <iframe src="assets/KP PRIMATEX/Bukti KP_Ayu Fitriyani Anwar.pdf#toolbar=0&navpanes=0&scrollbar=0&view=Fit"
+                                scrolling="no"
+                                class="absolute inset-0 z-10 w-full h-full border-0 pointer-events-none bg-white">
+                        </iframe>
+                        <span class="absolute top-2.5 left-2.5 z-20 bg-forest/90 text-white text-[10px] font-bold px-2 py-0.5 rounded-md shadow-sm">
+                            <i class="far fa-file-pdf mr-1"></i> PDF
+                        </span>
                     </div>
                     <h3 class="font-bold text-sm text-gray-900">HSE Internship (SMK3)</h3>
                     <p class="text-xs text-gray-500 mt-1">PT Primatexco Indonesia</p>
                 </div>
 
-                <!-- Cert 4 -->
+                <!-- Cert 4: BimTek Udara Ambien dan Emisi -->
                 <div class="bg-cream rounded-3xl p-4 border border-gray-200/70 hover:shadow-lg hover:border-sage-300 transition cursor-pointer group"
-                     onclick="openCertModal('Piagam Penghargaan & Training', 'Universitas Diponegoro', 'images/cert-award.jpg')">
-                    <div class="h-44 rounded-2xl bg-white relative overflow-hidden flex items-center justify-center p-2 mb-4">
-                        <span class="text-[11px] text-gray-400 text-center z-0"><code>images/cert-award.jpg</code></span>
-                        <img src="images/cert-award.jpg" alt="Award Certificate" onload="if(this.previousElementSibling) this.previousElementSibling.classList.add('hidden')" onerror="this.classList.add('hidden')" class="absolute inset-0 w-full h-full object-contain p-2 z-10 group-hover:scale-105 transition">
+                     onclick="openCertModal('BimTek Pemantauan Udara Ambien & Emisi', 'Environmental Monitoring & Compliance', 'assets/SERTIFikat/BimTek_Udara Ambien dan Emisi_Ayu Fitriyani Anwar.pdf')">
+                    <div class="h-44 rounded-2xl bg-white relative overflow-hidden flex items-center justify-center mb-4">
+                        <iframe src="assets/SERTIFikat/BimTek_Udara Ambien dan Emisi_Ayu Fitriyani Anwar.pdf#toolbar=0&navpanes=0&scrollbar=0&view=Fit"
+                                scrolling="no"
+                                class="absolute inset-0 z-10 w-full h-full border-0 pointer-events-none bg-white">
+                        </iframe>
+                        <span class="absolute top-2.5 left-2.5 z-20 bg-forest/90 text-white text-[10px] font-bold px-2 py-0.5 rounded-md shadow-sm">
+                            <i class="far fa-file-pdf mr-1"></i> PDF
+                        </span>
                     </div>
-                    <h3 class="font-bold text-sm text-gray-900">Piagam Penghargaan</h3>
-                    <p class="text-xs text-gray-500 mt-1">Training &amp; Recognition</p>
+                    <h3 class="font-bold text-sm text-gray-900">BimTek Udara Ambien &amp; Emisi</h3>
+                    <p class="text-xs text-gray-500 mt-1">Environmental Monitoring</p>
                 </div>
+
+                <!-- Cert 5: Pelatihan BKB dan GHS -->
+                <div class="bg-cream rounded-3xl p-4 border border-gray-200/70 hover:shadow-lg hover:border-sage-300 transition cursor-pointer group"
+                     onclick="openCertModal('Pelatihan Bahan Kimia Berbahaya (BKB) & GHS', 'Industrial OHS & Chemical Safety', 'assets/SERTIFikat/Pelatihan BKB dan GHS_Ayu Fitriyani Anwar.pdf')">
+                    <div class="h-44 rounded-2xl bg-white relative overflow-hidden flex items-center justify-center mb-4">
+                        <iframe src="assets/SERTIFikat/Pelatihan BKB dan GHS_Ayu Fitriyani Anwar.pdf#toolbar=0&navpanes=0&scrollbar=0&view=Fit"
+                                scrolling="no"
+                                class="absolute inset-0 z-10 w-full h-full border-0 pointer-events-none bg-white">
+                        </iframe>
+                        <span class="absolute top-2.5 left-2.5 z-20 bg-forest/90 text-white text-[10px] font-bold px-2 py-0.5 rounded-md shadow-sm">
+                            <i class="far fa-file-pdf mr-1"></i> PDF
+                        </span>
+                    </div>
+                    <h3 class="font-bold text-sm text-gray-900">Pelatihan BKB &amp; GHS</h3>
+                    <p class="text-xs text-gray-500 mt-1">Chemical Safety &amp; OHS</p>
+                </div>
+
+                <!-- Cert 6: Awareness Training ESG -->
+                <div class="bg-cream rounded-3xl p-4 border border-gray-200/70 hover:shadow-lg hover:border-sage-300 transition cursor-pointer group"
+                     onclick="openCertModal('Awareness Training ESG', 'Environmental, Social & Governance', 'assets/SERTIFikat/E-Sertifikat Awareness Training ESG Ayu Fitriyani Anwar.pdf')">
+                    <div class="h-44 rounded-2xl bg-white relative overflow-hidden flex items-center justify-center mb-4">
+                        <iframe src="assets/SERTIFikat/E-Sertifikat Awareness Training ESG Ayu Fitriyani Anwar.pdf#toolbar=0&navpanes=0&scrollbar=0&view=Fit"
+                                scrolling="no"
+                                class="absolute inset-0 z-10 w-full h-full border-0 pointer-events-none bg-white">
+                        </iframe>
+                        <span class="absolute top-2.5 left-2.5 z-20 bg-forest/90 text-white text-[10px] font-bold px-2 py-0.5 rounded-md shadow-sm">
+                            <i class="far fa-file-pdf mr-1"></i> PDF
+                        </span>
+                    </div>
+                    <h3 class="font-bold text-sm text-gray-900">Awareness Training ESG</h3>
+                    <p class="text-xs text-gray-500 mt-1">Sustainability &amp; Governance</p>
+                </div>
+            </div>
             </div>
         </div>
     </section>
@@ -949,10 +1000,10 @@
     <!-- ================= CONTACT SECTION ================= -->
     <section id="contact" class="pt-16 pb-10 px-4 sm:px-6 max-w-6xl mx-auto">
         <div class="bg-forest text-white rounded-[2.5rem] sm:rounded-[3rem] p-8 sm:p-14 shadow-xl">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
 
                 <!-- Kiri: Info Kontak -->
-                <div class="lg:col-span-5 text-left" data-aos="fade-right">
+                <div class="lg:col-span-6 text-left" data-aos="fade-right">
                     <span class="text-xs font-bold uppercase tracking-[0.18em] text-sage-300">Get In Touch</span>
                     <h2 class="text-3xl sm:text-4xl font-bold mt-2 mb-4 leading-snug">
                         Let's <span class="font-serif italic font-semibold text-sage-200">Connect.</span>
@@ -994,30 +1045,35 @@
                     </div>
                 </div>
 
-                <!-- Kanan: Form Kontak -->
-                <div class="lg:col-span-7 bg-white text-gray-900 rounded-3xl p-7 sm:p-8 shadow-lg" data-aos="fade-left">
-                    <form id="contactForm" action="https://formspree.io/f/GANTI_ID_FORMSPREE_AYU" method="POST" class="space-y-5 text-left">
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <div>
-                                <label class="block text-xs font-semibold text-gray-600 mb-1.5">Full Name</label>
-                                <input type="text" name="name" required placeholder="Enter your name"
-                                       class="w-full px-4 py-3 bg-sage-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-forest">
+                <!-- Kanan: Bingkai Foto Ayu -->
+                <div class="lg:col-span-6" data-aos="fade-left">
+                    <div class="relative max-w-md mx-auto lg:ml-auto">
+                        <!-- Aksen bingkai garis tipis -->
+                        <div class="absolute -inset-2.5 rounded-[2.25rem] border border-sage-300/30 pointer-events-none"></div>
+
+                        <div class="relative h-[380px] sm:h-[420px] rounded-3xl overflow-hidden bg-forest-dark border border-white/15 shadow-2xl">
+                            <!-- Placeholder otomatis hilang begitu file foto terbaca -->
+                            <div class="absolute inset-0 flex flex-col items-center justify-center text-center p-6 text-sage-200/70 z-0">
+                                <i class="far fa-image text-4xl mb-2.5 opacity-60"></i>
+                                <p class="text-sm font-semibold text-white">Foto Ketiga Ayu</p>
+                                <p class="text-xs mt-1">Simpan foto di <code class="bg-white/10 px-2 py-0.5 rounded text-sage-200">assets/foto/foto-contact.jpg</code></p>
                             </div>
-                            <div>
-                                <label class="block text-xs font-semibold text-gray-600 mb-1.5">Email Address</label>
-                                <input type="email" name="email" required placeholder="name@company.com"
-                                       class="w-full px-4 py-3 bg-sage-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-forest">
+
+                            <img src="assets/foto/WhatsApp Image 2026-05-16 at 06.11.31.jpeg" alt="Ayu Fitriyani Anwar"
+                                onload="if(this.previousElementSibling) this.previousElementSibling.classList.add('hidden')"
+                                onerror="this.classList.add('hidden')"
+                                class="relative z-10 w-full h-full object-cover object-[50%_91%]">
+
+                            <!-- Badge Status di Bagian Bawah Foto -->
+                            <div class="absolute bottom-4 left-4 right-4 z-20 bg-forest/85 backdrop-blur-md border border-white/15 rounded-2xl px-4 py-3 flex items-center gap-3 text-left">
+                                <span class="w-2.5 h-2.5 rounded-full bg-sage-300 shrink-0 animate-pulse"></span>
+                                <div class="leading-tight">
+                                    <p class="text-xs font-bold text-white">Available for Opportunities</p>
+                                    <p class="text-[11px] text-sage-200/80 mt-0.5">Environmental Compliance • AMDAL • Industrial HSE</p>
+                                </div>
                             </div>
                         </div>
-                        <div>
-                            <label class="block text-xs font-semibold text-gray-600 mb-1.5">Message</label>
-                            <textarea name="message" rows="4" required placeholder="Write a message or opportunity..."
-                                      class="w-full px-4 py-3 bg-sage-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-forest resize-none"></textarea>
-                        </div>
-                        <button id="submitBtn" type="submit" class="w-full bg-forest hover:bg-forest-dark text-white font-semibold text-sm py-3.5 rounded-xl transition flex items-center justify-center gap-2">
-                            <i class="far fa-paper-plane"></i> Send Message
-                        </button>
-                    </form>
+                    </div>
                 </div>
 
             </div>
@@ -1254,12 +1310,219 @@
             AOS.refresh();
         }
 
-        // Experience Accordion
+        // ================= EXPERIENCE ACCORDION & INTERACTIVE ACTIVITY PHOTOS =================
+        // Cukup ganti/tambah daftar foto di bawah ini — otomatis tampil di kartu kiri (desktop) & di dalam bar (HP)!
+        const experienceGalleries = {
+            primatexco: {
+                title: 'HSE Intern — PT Primatexco Indonesia',
+                tag: 'Manufacturing HSE • SMK3',
+                desc: 'Field safety inspections and SMK3 compliance evaluation at PT Primatexco Indonesia.',
+                photos: [
+                    { src: 'assets/KP PRIMATEX/20250115_084151.jpg', label: 'PT Primatexco Indonesia' },
+                    { src: 'assets/KP PRIMATEX/20250115_085941.jpg', label: 'Dokumentasi Lapangan — PT Primatexco Indonesia' }
+                ]
+            },
+            dlhk: {
+                title: 'Environmental Compliance — DLHK Central Java',
+                tag: 'Provincial Environmental Agency',
+                desc: 'Environmental document compliance verification and regulatory evaluations at DLHK Central Java.',
+                photos: [
+                    { src: 'assets/MAGANG DLHK/1739504179122.jpeg', label: 'DLHK Jawa Tengah' },
+                ]
+            },
+            ehra: {
+                title: 'EHRA Surveyor — PT Krida Karya Advisory',
+                tag: 'Field Assessment • Semarang City',
+                desc: 'Primary household sanitation and environmental health field interviews across Semarang City.',
+                photos: [
+                    { src: 'assets/EHRA SURVEI/20250830_150903.jpg', label: 'EHRA — Kota Semarang' },
+                    { src: 'assets/EHRA SURVEI/20250830_111624.jpg', label: 'EHRA — Kota Semarang' }
+                ]
+            },
+            mentor: {
+                title: 'Mentor — Environmental Drainage Courses',
+                tag: 'Technical Mentoring • SWMM, AutoCAD, QGIS',
+                desc: 'Mentored students in hydrological rainfall analysis and urban drainage design.',
+                photos: [
+                    { src: 'assets/ASISTEN DRAINASE/Screenshot 2026-11-28 212026.png', label: 'Mentor — Environmental Drainage Courses' },
+                ]
+            },
+            hmtl: {
+                title: 'Himpunan Mahasiswa Teknik Lingkungan (HMTL)',
+                tag: 'Student Organization • UNDIP',
+                desc: 'Social and community initiatives as Project Lead for Enviro Charity and Deputy Coordinator for Enbloodies.',
+                photos: [
+                    { src: 'assets/FOTO HMTL/IMG_8959.jpg', label: 'HMTL UNDIP' },
+                    { src: 'assets/FOTO HMTL/2024_0215_21213000.jpg', label: 'HMTL UNDIP' }
+                ]
+            }
+        };
+
+        let activeExpKey = 'primatexco';
+        let activeExpPhotoIdx = 0;
+
+        function initExperienceGalleries() {
+            // 1. Isi mini photo strip di dalam tiap bar accordion untuk tampilan HP/tablet
+            document.querySelectorAll('.accordion-item[data-exp]').forEach(item => {
+                const key = item.dataset.exp;
+                const data = experienceGalleries[key];
+                const stripEl = item.querySelector('.exp-mobile-strip');
+                if (!data || !stripEl || !data.photos || data.photos.length === 0) return;
+
+                const grid = document.createElement('div');
+                grid.className = 'grid grid-cols-2 sm:grid-cols-3 gap-2.5';
+
+                data.photos.forEach((photoObj, idx) => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.onclick = (e) => {
+                        e.stopPropagation();
+                        openExpLightbox(key, idx);
+                    };
+                    btn.className = 'relative h-24 rounded-xl bg-white/80 border border-forest/15 overflow-hidden group flex items-center justify-center shadow-xs';
+
+                    const fallback = document.createElement('span');
+                    fallback.className = 'hidden text-[10px] text-forest/60 px-2 text-center break-all';
+                    fallback.textContent = photoObj.src;
+
+                    const img = document.createElement('img');
+                    img.alt = photoObj.label || data.title;
+                    img.className = 'w-full h-full object-cover group-hover:scale-105 transition duration-300';
+                    img.onerror = function () {
+                        this.classList.add('hidden');
+                        fallback.classList.remove('hidden');
+                    };
+                    img.src = photoObj.src;
+
+                    btn.appendChild(fallback);
+                    btn.appendChild(img);
+                    grid.appendChild(btn);
+                });
+
+                stripEl.appendChild(grid);
+            });
+
+            // 2. Tampilkan foto kegiatan pertama (primatexco) di kartu kolom kiri desktop
+            setActiveExperience('primatexco');
+        }
+
+        function setActiveExperience(key) {
+            const data = experienceGalleries[key];
+            if (!data || !data.photos || data.photos.length === 0) return;
+
+            activeExpKey = key;
+            activeExpPhotoIdx = 0;
+
+            const dotsEl = document.getElementById('expShowcaseDots');
+            dotsEl.innerHTML = '';
+            if (data.photos.length > 1) {
+                data.photos.forEach((_, idx) => {
+                    const dot = document.createElement('button');
+                    dot.type = 'button';
+                    dot.onclick = (e) => {
+                        e.stopPropagation();
+                        activeExpPhotoIdx = idx;
+                        updateExpShowcaseSlide();
+                    };
+                    dot.className = 'exp-dot h-1.5 rounded-full transition-all duration-300';
+                    dotsEl.appendChild(dot);
+                });
+            }
+
+            updateExpShowcaseSlide();
+        }
+
+        function updateExpShowcaseSlide() {
+            const data = experienceGalleries[activeExpKey];
+            if (!data) return;
+
+            const photos = data.photos;
+            const total = photos.length;
+            const current = photos[activeExpPhotoIdx];
+
+            const imgEl = document.getElementById('expShowcaseImg');
+            const fallbackEl = document.getElementById('expShowcaseFallback');
+            const pathEl = document.getElementById('expShowcasePath');
+            const captionEl = document.getElementById('expShowcaseCaption');
+            const counterEl = document.getElementById('expPhotoCounter');
+            const prevBtn = document.getElementById('expPrevBtn');
+            const nextBtn = document.getElementById('expNextBtn');
+
+            imgEl.classList.remove('hidden');
+            fallbackEl.classList.add('hidden');
+            fallbackEl.classList.remove('flex');
+
+            imgEl.onerror = () => {
+                imgEl.classList.add('hidden');
+                pathEl.textContent = current.src;
+                fallbackEl.classList.remove('hidden');
+                fallbackEl.classList.add('flex');
+            };
+            imgEl.src = current.src;
+            imgEl.alt = current.label || data.title;
+            captionEl.textContent = current.label || data.title;
+
+            if (total > 1) {
+                counterEl.textContent = `${activeExpPhotoIdx + 1} / ${total}`;
+                counterEl.classList.remove('hidden');
+                prevBtn.classList.remove('hidden');
+                prevBtn.classList.add('flex');
+                nextBtn.classList.remove('hidden');
+                nextBtn.classList.add('flex');
+            } else {
+                counterEl.classList.add('hidden');
+                prevBtn.classList.add('hidden');
+                prevBtn.classList.remove('flex');
+                nextBtn.classList.add('hidden');
+                nextBtn.classList.remove('flex');
+            }
+
+            document.querySelectorAll('#expShowcaseDots .exp-dot').forEach((dot, idx) => {
+                dot.className = idx === activeExpPhotoIdx
+                    ? 'exp-dot h-1.5 w-4 rounded-full bg-forest transition-all duration-300'
+                    : 'exp-dot h-1.5 w-1.5 rounded-full bg-sage-200 hover:bg-sage-300 transition-all duration-300';
+            });
+        }
+
+        function nextExpPhoto() {
+            const data = experienceGalleries[activeExpKey];
+            if (!data || data.photos.length <= 1) return;
+            activeExpPhotoIdx = (activeExpPhotoIdx + 1) % data.photos.length;
+            updateExpShowcaseSlide();
+        }
+
+        function prevExpPhoto() {
+            const data = experienceGalleries[activeExpKey];
+            if (!data || data.photos.length <= 1) return;
+            activeExpPhotoIdx = (activeExpPhotoIdx - 1 + data.photos.length) % data.photos.length;
+            updateExpShowcaseSlide();
+        }
+
+        function openExpLightbox(key, startIdx = 0) {
+            const data = experienceGalleries[key];
+            if (!data) return;
+            openPortfolioModal(data.title, data.tag, data.desc, data.photos);
+            if (startIdx > 0 && startIdx < data.photos.length) {
+                goToPortfolioSlide(startIdx);
+            }
+        }
+
+        function openActiveExpLightbox() {
+            openExpLightbox(activeExpKey, activeExpPhotoIdx);
+        }
+
         function toggleAccordion(el) {
             const isActive = el.classList.contains('active');
             document.querySelectorAll('.accordion-item').forEach(i => i.classList.remove('active'));
             if (!isActive) el.classList.add('active');
+
+            const expKey = el.dataset.exp;
+            if (expKey && experienceGalleries[expKey]) {
+                setActiveExperience(expKey);
+            }
         }
+
+        initExperienceGalleries();
 
         // ================= PROJECT CASE STUDY DATA, AUTO-SLIDER & MODAL GALLERY =================
         // Environmental: 3 foto per proyek | Web & AI Bootcamp: 2 foto per proyek
@@ -1601,58 +1864,54 @@
             AOS.refresh();
         }
 
-        // Daftar Multi-File Khusus Modal QGIS, AutoCAD, dan SWMM
+        // Daftar Multi-File Khusus Modal QGIS, AutoCAD, SWMM, dan Social Media & Design
         // Cukup isi/ubah nama file di sini — sampul kartu depan & badge jumlah file otomatis ikut berubah!
         const portfolioGalleries = {
             'qgis-all': [
                 { src: 'assets/QGIS/kaliGajahPutih.pdf', label: 'Peta Tata Guna Lahan — Kali Gajah Putih' },
-                { src: 'assets/QGIS/LAMPIRAN GAMBAR_compressed (1)-1.pdf', label: 'Peta QGIS — Lampiran 1' },
-                { src: 'assets/QGIS/LAMPIRAN GAMBAR_compressed (1)-2.pdf', label: 'Peta QGIS — Lampiran 2' },
-                { src: 'assets/QGIS/LAMPIRAN GAMBAR_compressed (1)-3.pdf', label: 'Peta QGIS — Lampiran 3' },
-                { src: 'assets/QGIS/LAMPIRAN GAMBAR_compressed (1)-4.pdf', label: 'Peta QGIS — Lampiran 4' },
-                { src: 'assets/QGIS/LAMPIRAN GAMBAR_compressed (1)-5.pdf', label: 'Peta QGIS — Lampiran 5' },
-                { src: 'assets/QGIS/LAMPIRAN GAMBAR_compressed (1)-8.pdf', label: 'Peta QGIS — Lampiran 8' },
-                { src: 'assets/QGIS/LAMPIRAN GAMBAR_compressed (1)-9.pdf', label: 'Peta QGIS — Lampiran 9' },
-                { src: 'assets/QGIS/LAMPIRAN GAMBAR_compressed (1)-13.pdf', label: 'Peta QGIS — Lampiran 13' },
-                { src: 'assets/QGIS/21080122140140_Ayu Fitriyani Anwar.pdf', label: 'Peta QGIS — 21080122140140' }
+                { src: 'assets/QGIS/LAMPIRAN GAMBAR_compressed (1)-1.pdf', label: 'Peta Wilayah Perencanaan' },
+                { src: 'assets/QGIS/LAMPIRAN GAMBAR_compressed (1)-2.pdf', label: 'Peta Wilayah Perencanaan Sistem Drainase' },
+                { src: 'assets/QGIS/LAMPIRAN GAMBAR_compressed (1)-3.pdf', label: 'Peta Topografi Sistem Drainase' },
+                { src: 'assets/QGIS/LAMPIRAN GAMBAR_compressed (1)-4.pdf', label: 'Peta Hidrologi Sistem Drainase' },
+                { src: 'assets/QGIS/LAMPIRAN GAMBAR_compressed (1)-5.pdf', label: 'Peta Jenis Tanah Sistem Drainase' },
+                { src: 'assets/QGIS/LAMPIRAN GAMBAR_compressed (1)-8.pdf', label: 'Peta Pembagian Subcatchment Sistem Drainase' },
+                { src: 'assets/QGIS/LAMPIRAN GAMBAR_compressed (1)-9.pdf', label: 'Peta Arah Aliran' },
+                { src: 'assets/QGIS/LAMPIRAN GAMBAR_compressed (1)-13.pdf', label: 'Peta Penerapan Suds' },
+                { src: 'assets/QGIS/21080122140140_Ayu Fitriyani Anwar.pdf', label: 'Peta Digitasi Kota Semarang' }
             ],
             'autocad-all': [
-                // Ganti dengan nama file asli yang ada di folder assets/AUTOCAD/
-                { src: 'assets/AUTOCAD/LAMPIRAN GAMBAR_compressed (1)-14.pdf', label: 'AutoCAD Drawing 1' },
-                { src: 'assets/AUTOCAD/LAMPIRAN GAMBAR_compressed (1)-15.pdf', label: 'AutoCAD Drawing 2' },
-                { src: 'assets/AUTOCAD/LAMPIRAN GAMBAR_compressed (1)-18.pdf', label: 'AutoCAD Drawing 3' },
-                { src: 'assets/AUTOCAD/LAMPIRAN GAMBAR_compressed (1)-19.pdf', label: 'AutoCAD Drawing 4' },
-                { src: 'assets/AUTOCAD/LAMPIRAN GAMBAR_compressed (1)-21.pdf', label: 'AutoCAD Drawing 5' },
-                { src: 'assets/AUTOCAD/LAMPIRAN GAMBAR_compressed (1)-22.pdf', label: 'AutoCAD Drawing 6' },
-                { src: 'assets/AUTOCAD/LAMPIRAN GAMBAR_compressed (1)-26.pdf', label: 'AutoCAD Drawing 7' },
-                { src: 'assets/AUTOCAD/LAMPIRAN GAMBAR_compressed (1)-27.pdf', label: 'AutoCAD Drawing 8' },
-                { src: 'assets/AUTOCAD/LAMPIRAN GAMBAR_compressed (1)-28.pdf', label: 'AutoCAD Drawing 9' },
-                { src: 'assets/AUTOCAD/LAMPIRAN GAMBAR_compressed (1)-33.pdf', label: 'AutoCAD Drawing 10' },
-                { src: 'assets/AUTOCAD/LAMPIRAN GAMBAR_compressed (1)-34.pdf', label: 'AutoCAD Drawing 11' },
-                { src: 'assets/AUTOCAD/LAMPIRAN GAMBAR_compressed (1)-35.pdf', label: 'AutoCAD Drawing 12' },
-                { src: 'assets/AUTOCAD/LAMPIRAN GAMBAR_compressed (1)-36.pdf', label: 'AutoCAD Drawing 13' },
-                { src: 'assets/AUTOCAD/LAMPIRAN GAMBAR_compressed (1)-39.pdf', label: 'AutoCAD Drawing 14' },
-                { src: 'assets/AUTOCAD/LAMPIRAN GAMBAR_compressed (1)-40.pdf', label: 'AutoCAD Drawing 15' },
-                { src: 'assets/AUTOCAD/LAMPIRAN GAMBAR_compressed (1)-41.pdf', label: 'AutoCAD Drawing 16' }
+                { src: 'assets/AUTOCAD/LAMPIRAN GAMBAR_compressed (1)-14.pdf', label: 'Layout Wilayah Perencanaan' },
+                { src: 'assets/AUTOCAD/LAMPIRAN GAMBAR_compressed (1)-15.pdf', label: 'Simulasi Kondisi Eksisting' },
+                { src: 'assets/AUTOCAD/LAMPIRAN GAMBAR_compressed (1)-18.pdf', label: 'Potongan Melintang Saluran JL Apel III' },
+                { src: 'assets/AUTOCAD/LAMPIRAN GAMBAR_compressed (1)-19.pdf', label: 'Detail Saluran JL Apel III' },
+                { src: 'assets/AUTOCAD/LAMPIRAN GAMBAR_compressed (1)-21.pdf', label: 'Tampak Depan dengan Penerapan Rain Barrel 1500L' },
+                { src: 'assets/AUTOCAD/LAMPIRAN GAMBAR_compressed (1)-22.pdf', label: 'Tampak Depan dengan Penerapan Rain Barrel 2500L' },
+                { src: 'assets/AUTOCAD/LAMPIRAN GAMBAR_compressed (1)-26.pdf', label: 'Potongan A-A Rumah Penerapan Rain Barrel 1200L' },
+                { src: 'assets/AUTOCAD/LAMPIRAN GAMBAR_compressed (1)-27.pdf', label: 'Potongan A-A Rumah Penerapan Rain Barrel 1500L' },
+                { src: 'assets/AUTOCAD/LAMPIRAN GAMBAR_compressed (1)-28.pdf', label: 'Potongan A-A Rumah Penerapan Rain Barrel 2500L' },
+                { src: 'assets/AUTOCAD/LAMPIRAN GAMBAR_compressed (1)-33.pdf', label: 'Potongan A-A Rumah Penerapan Sumber Resapan' },
+                { src: 'assets/AUTOCAD/LAMPIRAN GAMBAR_compressed (1)-34.pdf', label: 'Detail Bak Pengontrol' },
+                { src: 'assets/AUTOCAD/LAMPIRAN GAMBAR_compressed (1)-35.pdf', label: 'Skema Aliran Saluran Drainase Segmen 1' },
+                { src: 'assets/AUTOCAD/LAMPIRAN GAMBAR_compressed (1)-36.pdf', label: 'Skema Aliran Saluran Drainase Segmen 2' },
+                { src: 'assets/AUTOCAD/LAMPIRAN GAMBAR_compressed (1)-39.pdf', label: 'Skema Aliran Saluran Drainase Segmen 5' },
+                { src: 'assets/AUTOCAD/LAMPIRAN GAMBAR_compressed (1)-40.pdf', label: 'Skema Aliran Saluran Drainase Segmen 6' },
+                { src: 'assets/AUTOCAD/LAMPIRAN GAMBAR_compressed (1)-41.pdf', label: 'Skema Aliran Saluran Drainase Segmen 7' }
             ],
             'swmm-all': [
-                // Ganti dengan nama file foto asli yang ada di folder assets/swmm/
-                { src: 'assets/swmm/NO 1.png', label: 'SWMM Network Model 1' },
-                { src: 'assets/swmm/NO 2.png', label: 'SWMM Runoff Simulation 2' },
-                { src: 'assets/swmm/NO 3.png', label: 'SWMM Network Model 1' },
-                { src: 'assets/swmm/NO 4.png', label: 'SWMM Runoff Simulation 2' },
-                { src: 'assets/swmm/RE 1.png', label: 'SWMM Network Model 1' },
-                { src: 'assets/swmm/RE 2.png', label: 'SWMM Runoff Simulation 2' },
-                { src: 'assets/swmm/RE 3.png', label: 'SWMM Network Model 1' },
-                { src: 'assets/swmm/RE 4.png', label: 'SWMM Runoff Simulation 2' },
-                { src: 'assets/swmm/SUDS 1.png', label: 'SWMM Network Model 1' },
-                { src: 'assets/swmm/SUDS 2.png', label: 'SWMM Runoff Simulation 2' },
-                { src: 'assets/swmm/SUDS 3.png', label: 'SWMM Network Model 1' },
-                { src: 'assets/swmm/SUDS 4.png', label: 'SWMM Runoff Simulation 2' },
+                { src: 'assets/swmm/Simulasi Kondisi Saluran Eksisting(1).jpg', label: 'Simulasi Kondisi Saluran Eksisting' },
+                { src: 'assets/swmm/Simulasi Kondisi Saluran Setelah Penerapan SUDS(2).jpg', label: 'Simulasi Kondisi Saluran Setelah Penerapan SUDS' },
+                { src: 'assets/swmm/Simulasi Kondisi Saluran Setelah Normalisasi Saluran(3).jpg', label: 'Simulasi Kondisi Saluran Setelah Normalisasi Saluran' },
+                { src: 'assets/swmm/Simulasi Kondisi Saluran Setelah Redesain Saluran(4).jpg', label: 'Simulasi Kondisi Saluran Setelah Redesain Saluran' }
+            ],
+            'social-media-all': [
+                { src: 'assets/PDD/COVER.jpg', label: 'Open Recruitment Envolunteer 2024' },
+                { src: 'assets/PDD/2 (1).jpg', label: 'Timeline — Envolunteer 2024' },
+                { src: 'assets/PDD/CLOSE REC DIMAS.jpg', label: 'Closed Recruitment Envolunteer 2024' },
+                { src: 'assets/PDD/Poster Donasi.png', label: 'Open Donasi — Enviro Charity Poster' }
             ]
         };
 
-        // Otomatis update badge jumlah file (PDF / Foto) di kartu QGIS, AutoCAD, & SWMM
+        // Otomatis update badge jumlah file (PDF / Foto) di kartu QGIS, AutoCAD, SWMM, & Social Media
         document.querySelectorAll('[data-gallery-count]').forEach(el => {
             const key = el.dataset.galleryCount;
             const list = portfolioGalleries[key];
